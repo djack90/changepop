@@ -1,0 +1,8 @@
+id: copilot_bot_author
+pattern:
+  type: bot_author
+  authors:
+    - "Copilot"
+    - "copilot-swe-agent[bot]"
+confidence: high
+source: "https://github.com/cli/cli/pull/12836 (PR in cli/cli whose author login is 'Copilot', account type Bot; its commits are authored by 'copilot-swe-agent[bot]') + https://api.github.com/users/copilot-swe-agent%5Bbot%5D (GitHub bot account, type Bot)"

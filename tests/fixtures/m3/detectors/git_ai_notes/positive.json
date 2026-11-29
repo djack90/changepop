@@ -1,0 +1,146 @@
+{
+  "description": "Positive fixture for git_ai_notes: refs/notes/ai tree contains an entry for commit head713abcdef.",
+  "repo": "acme/app",
+  "window": {
+    "from": "2026-03-01",
+    "to": "2026-03-10"
+  },
+  "routes": {
+    "/repos/acme/app": {
+      "id": 1,
+      "name": "app",
+      "full_name": "acme/app",
+      "default_branch": "main"
+    },
+    "/repos/acme/app/git/ref/notes/ai": {
+      "ref": "refs/notes/ai",
+      "object": {
+        "type": "commit",
+        "sha": "notescommit713"
+      }
+    },
+    "/repos/acme/app/git/commits/notescommit713": {
+      "sha": "notescommit713",
+      "tree": {
+        "sha": "notestree713"
+      }
+    },
+    "/repos/acme/app/git/trees/notestree713": {
+      "sha": "notestree713",
+      "tree": [
+        {
+          "path": "he/ad713abcdef",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "noteblob713999"
+        }
+      ]
+    },
+    "/repos/acme/app/pulls": [
+      {
+        "number": 713,
+        "title": "Add telemetry exporter",
+        "html_url": "https://github.com/acme/app/pull/713",
+        "state": "closed",
+        "user": {
+          "login": "alice"
+        },
+        "merged_at": "2026-03-05T10:00:00Z",
+        "updated_at": "2026-03-05T10:00:00Z",
+        "merge_commit_sha": "merge713",
+        "base": {
+          "ref": "main"
+        },
+        "head": {
+          "sha": "head713abcdef",
+          "ref": "feat/exporter"
+        },
+        "labels": []
+      }
+    ],
+    "/repos/acme/app/pulls/713": {
+      "number": 713,
+      "title": "Add telemetry exporter",
+      "body": "",
+      "html_url": "https://github.com/acme/app/pull/713",
+      "state": "closed",
+      "user": {
+        "login": "alice"
+      },
+      "merged_by": {
+        "login": "bob"
+      },
+      "merged_at": "2026-03-05T10:00:00Z",
+      "merge_commit_sha": "merge713",
+      "base": {
+        "ref": "main"
+      },
+      "head": {
+        "sha": "head713abcdef",
+        "ref": "feat/exporter"
+      },
+      "labels": []
+    },
+    "/repos/acme/app/pulls/713/commits": [
+      {
+        "sha": "head713abcdef",
+        "author": {
+          "login": "alice"
+        },
+        "commit": {
+          "message": "Add telemetry exporter",
+          "author": {
+            "name": "Alice",
+            "date": "2026-03-05T09:50:00Z"
+          }
+        }
+      }
+    ],
+    "/repos/acme/app/pulls/713/files": [
+      {
+        "filename": "src/exporter.py"
+      }
+    ],
+    "/repos/acme/app/pulls/713/reviews": [
+      {
+        "id": 713,
+        "user": {
+          "login": "bob"
+        },
+        "state": "APPROVED",
+        "submitted_at": "2026-03-05T09:55:00Z",
+        "commit_id": "head713abcdef"
+      }
+    ],
+    "/repos/acme/app/commits/head713abcdef/check-runs": {
+      "total_count": 0,
+      "check_runs": []
+    },
+    "/repos/acme/app/commits": [],
+    "/repos/acme/app/commits/head713abcdef/statuses": [],
+    "/repos/acme/app/activity": [
+      {
+        "id": 9713,
+        "before": "base-before-713",
+        "after": "merge713",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-03-05T10:00:00Z",
+        "activity_type": "pr_merge",
+        "actor": {
+          "login": "bob"
+        }
+      },
+      {
+        "id": 9000,
+        "before": "0000000000000000000000000000000000000000",
+        "after": "initial-commit",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-01-30T00:00:00Z",
+        "activity_type": "push",
+        "actor": {
+          "login": "repo-owner"
+        }
+      }
+    ]
+  }
+}

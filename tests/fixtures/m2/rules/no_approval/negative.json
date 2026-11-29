@@ -1,0 +1,140 @@
+{
+  "description": "Negative fixture for no_approval: PR #202 by alice approved by bob before merge.",
+  "repo": "acme/app",
+  "window": {
+    "from": "2026-03-01",
+    "to": "2026-03-10"
+  },
+  "routes": {
+    "/repos/acme/app": {
+      "id": 1,
+      "name": "app",
+      "full_name": "acme/app",
+      "default_branch": "main"
+    },
+    "/repos/acme/app/pulls": [
+      {
+        "number": 202,
+        "title": "PROJ-102 Add rate limiter",
+        "html_url": "https://github.com/acme/app/pull/202",
+        "state": "closed",
+        "user": {
+          "login": "alice"
+        },
+        "merged_at": "2026-03-05T14:00:00Z",
+        "updated_at": "2026-03-05T14:00:00Z",
+        "merge_commit_sha": "merge202",
+        "base": {
+          "ref": "main"
+        },
+        "head": {
+          "sha": "head202",
+          "ref": "feat/PROJ-102"
+        },
+        "labels": []
+      }
+    ],
+    "/repos/acme/app/pulls/202": {
+      "number": 202,
+      "title": "PROJ-102 Add rate limiter",
+      "body": "Implements PROJ-102",
+      "html_url": "https://github.com/acme/app/pull/202",
+      "state": "closed",
+      "user": {
+        "login": "alice"
+      },
+      "merged_by": {
+        "login": "bob"
+      },
+      "merged_at": "2026-03-05T14:00:00Z",
+      "merge_commit_sha": "merge202",
+      "base": {
+        "ref": "main"
+      },
+      "head": {
+        "sha": "head202",
+        "ref": "feat/PROJ-102"
+      },
+      "labels": []
+    },
+    "/repos/acme/app/pulls/202/commits": [
+      {
+        "sha": "head202"
+      }
+    ],
+    "/repos/acme/app/pulls/202/reviews": [
+      {
+        "id": 2,
+        "user": {
+          "login": "bob"
+        },
+        "state": "APPROVED",
+        "submitted_at": "2026-03-05T13:45:00Z",
+        "commit_id": "head202"
+      }
+    ],
+    "/repos/acme/app/commits/head202/check-runs": {
+      "total_count": 1,
+      "check_runs": [
+        {
+          "id": 11,
+          "name": "ci",
+          "status": "completed",
+          "conclusion": "success",
+          "completed_at": "2026-03-05T13:50:00Z",
+          "app": {
+            "id": 1
+          }
+        }
+      ]
+    },
+    "/repos/acme/app/commits": [
+      {
+        "sha": "merge202",
+        "html_url": "https://github.com/acme/app/commit/merge202",
+        "author": {
+          "login": "alice"
+        },
+        "committer": {
+          "login": "bob"
+        },
+        "commit": {
+          "message": "Merge pull request #202",
+          "author": {
+            "name": "Alice",
+            "date": "2026-03-05T14:00:00Z"
+          },
+          "committer": {
+            "name": "Bob",
+            "date": "2026-03-05T14:00:00Z"
+          }
+        }
+      }
+    ],
+    "/repos/acme/app/commits/head202/statuses": [],
+    "/repos/acme/app/activity": [
+      {
+        "id": 9202,
+        "before": "base-before-202",
+        "after": "merge202",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-03-05T14:00:00Z",
+        "activity_type": "pr_merge",
+        "actor": {
+          "login": "bob"
+        }
+      },
+      {
+        "id": 9000,
+        "before": "0000000000000000000000000000000000000000",
+        "after": "initial-commit",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-01-30T00:00:00Z",
+        "activity_type": "push",
+        "actor": {
+          "login": "repo-owner"
+        }
+      }
+    ]
+  }
+}

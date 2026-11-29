@@ -1,0 +1,9 @@
+id: self_approved
+title: Change self-approved or self-merged without independent review
+controls:
+  - SOC2:CC8.1
+  - ISO27001:A.8.32
+when:
+  change_type: pull_request
+  is_self_approved: true
+explain: "PR #{number} ('{title}') was authored by {author} and merged by {merged_by} at {merged_at} without an independent reviewer's approval."

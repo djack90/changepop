@@ -1,0 +1,6 @@
+id: claude_code_trailer
+pattern:
+  type: commit_trailer
+  regex: '(?im)^Co-Authored-By:\s*Claude\b[^\r\n]*<noreply@anthropic\.com>'
+confidence: high
+source: "https://github.com/cli/cli/commit/25d32ddc92402e7377e692bd656752fb066e7a68 (commit in cli/cli PR #13900, a repository changepop is tested on, carrying the Claude Code trailer 'Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>'; the model name varies, the noreply@anthropic.com address does not)"

@@ -1,0 +1,148 @@
+{
+  "description": "Positive fixture for approved_after_merge: PR #401 merged at 12:00:00Z, approved by bob at 12:30:00Z.",
+  "repo": "acme/app",
+  "window": {
+    "from": "2026-03-01",
+    "to": "2026-03-10"
+  },
+  "routes": {
+    "/repos/acme/app": {
+      "id": 1,
+      "name": "app",
+      "full_name": "acme/app",
+      "default_branch": "main"
+    },
+    "/repos/acme/app/pulls": [
+      {
+        "number": 401,
+        "title": "PROJ-401 Emergency patch approved retroactively",
+        "html_url": "https://github.com/acme/app/pull/401",
+        "state": "closed",
+        "user": {
+          "login": "alice"
+        },
+        "merged_at": "2026-03-07T12:00:00Z",
+        "updated_at": "2026-03-07T12:30:00Z",
+        "merge_commit_sha": "merge401",
+        "base": {
+          "ref": "main"
+        },
+        "head": {
+          "sha": "head401",
+          "ref": "hotfix/PROJ-401"
+        },
+        "labels": [
+          {
+            "name": "emergency"
+          }
+        ]
+      }
+    ],
+    "/repos/acme/app/pulls/401": {
+      "number": 401,
+      "title": "PROJ-401 Emergency patch approved retroactively",
+      "body": "",
+      "html_url": "https://github.com/acme/app/pull/401",
+      "state": "closed",
+      "user": {
+        "login": "alice"
+      },
+      "merged_by": {
+        "login": "release-bot"
+      },
+      "merged_at": "2026-03-07T12:00:00Z",
+      "merge_commit_sha": "merge401",
+      "base": {
+        "ref": "main"
+      },
+      "head": {
+        "sha": "head401",
+        "ref": "hotfix/PROJ-401"
+      },
+      "labels": [
+        {
+          "name": "emergency"
+        }
+      ]
+    },
+    "/repos/acme/app/pulls/401/commits": [
+      {
+        "sha": "head401"
+      }
+    ],
+    "/repos/acme/app/pulls/401/reviews": [
+      {
+        "id": 41,
+        "user": {
+          "login": "bob"
+        },
+        "state": "APPROVED",
+        "submitted_at": "2026-03-07T12:30:00Z",
+        "commit_id": "head401"
+      }
+    ],
+    "/repos/acme/app/commits/head401/check-runs": {
+      "total_count": 1,
+      "check_runs": [
+        {
+          "id": 41,
+          "name": "ci",
+          "status": "completed",
+          "conclusion": "success",
+          "completed_at": "2026-03-07T11:58:00Z",
+          "app": {
+            "id": 1
+          }
+        }
+      ]
+    },
+    "/repos/acme/app/commits": [
+      {
+        "sha": "merge401",
+        "html_url": "https://github.com/acme/app/commit/merge401",
+        "author": {
+          "login": "alice"
+        },
+        "committer": {
+          "login": "release-bot"
+        },
+        "commit": {
+          "message": "Merge pull request #401",
+          "author": {
+            "name": "Alice",
+            "date": "2026-03-07T12:00:00Z"
+          },
+          "committer": {
+            "name": "Release Bot",
+            "date": "2026-03-07T12:00:00Z"
+          }
+        }
+      }
+    ],
+    "/repos/acme/app/commits/head401/statuses": [],
+    "/repos/acme/app/activity": [
+      {
+        "id": 9401,
+        "before": "base-before-401",
+        "after": "merge401",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-03-07T12:00:00Z",
+        "activity_type": "pr_merge",
+        "actor": {
+          "login": "release-bot"
+        }
+      },
+      {
+        "id": 9000,
+        "before": "0000000000000000000000000000000000000000",
+        "after": "initial-commit",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-01-30T00:00:00Z",
+        "activity_type": "push",
+        "actor": {
+          "login": "repo-owner"
+        }
+      }
+    ]
+  }
+}

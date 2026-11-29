@@ -1,0 +1,106 @@
+{
+  "description": "Positive fixture for direct_push: the activity log shows admin-dev pushing commit direct501 straight onto main, and no merged pull request into main contains it.",
+  "repo": "acme/app",
+  "window": {
+    "from": "2026-03-01",
+    "to": "2026-03-10"
+  },
+  "routes": {
+    "/repos/acme/app": {
+      "id": 1,
+      "name": "app",
+      "full_name": "acme/app",
+      "default_branch": "main"
+    },
+    "/repos/acme/app/pulls": [],
+    "/repos/acme/app/commits": [
+      {
+        "sha": "direct501",
+        "html_url": "https://github.com/acme/app/commit/direct501",
+        "author": {
+          "login": "admin-dev"
+        },
+        "committer": {
+          "login": "admin-dev"
+        },
+        "commit": {
+          "message": "PROJ-501 Direct hotfix to main branch",
+          "author": {
+            "name": "Admin Dev",
+            "date": "2026-03-08T15:00:00Z"
+          },
+          "committer": {
+            "name": "Admin Dev",
+            "date": "2026-03-08T15:00:00Z"
+          }
+        },
+        "parents": [
+          {
+            "sha": "main-before-501"
+          }
+        ]
+      }
+    ],
+    "/repos/acme/app/commits/direct501/pulls": [],
+    "/repos/acme/app/commits/direct501/check-runs": {
+      "total_count": 0,
+      "check_runs": []
+    },
+    "/repos/acme/app/commits/direct501/statuses": [],
+    "/repos/acme/app/activity": [
+      {
+        "id": 9501,
+        "before": "main-before-501",
+        "after": "direct501",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-03-08T15:02:00Z",
+        "activity_type": "push",
+        "actor": {
+          "login": "admin-dev"
+        }
+      },
+      {
+        "id": 9000,
+        "before": "0000000000000000000000000000000000000000",
+        "after": "initial-commit",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-01-30T00:00:00Z",
+        "activity_type": "push",
+        "actor": {
+          "login": "repo-owner"
+        }
+      }
+    ],
+    "/repos/acme/app/compare/main-before-501...direct501": {
+      "commits": [
+        {
+          "sha": "direct501",
+          "html_url": "https://github.com/acme/app/commit/direct501",
+          "author": {
+            "login": "admin-dev"
+          },
+          "committer": {
+            "login": "admin-dev"
+          },
+          "commit": {
+            "message": "PROJ-501 Direct hotfix to main branch",
+            "author": {
+              "name": "Admin Dev",
+              "date": "2026-03-08T15:00:00Z"
+            },
+            "committer": {
+              "name": "Admin Dev",
+              "date": "2026-03-08T15:00:00Z"
+            }
+          },
+          "parents": [
+            {
+              "sha": "main-before-501"
+            }
+          ]
+        }
+      ],
+      "files": []
+    }
+  }
+}

@@ -1,0 +1,8 @@
+id: direct_push
+title: Direct commit to default branch outside of a merged pull request
+controls:
+  - SOC2:CC8.1
+  - ISO27001:A.8.32
+when:
+  change_type: direct_push
+explain: "Commit {commit_sha} ('{title}') by {author} was committed directly to default branch '{base_branch}' at {merged_at} without an associated merged pull request."

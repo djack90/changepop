@@ -1,0 +1,7 @@
+id: devin_bot_author
+pattern:
+  type: bot_author
+  authors:
+    - "devin-ai-integration[bot]"
+confidence: high
+source: "https://github.com/froothacks/WorldWarPixel/pull/89 (PR authored by 'devin-ai-integration[bot]') + https://api.github.com/users/devin-ai-integration%5Bbot%5D (GitHub bot account, type Bot)"

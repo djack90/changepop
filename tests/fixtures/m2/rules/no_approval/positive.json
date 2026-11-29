@@ -1,0 +1,140 @@
+{
+  "description": "Positive fixture for no_approval: PR #201 by alice merged by release-bot with zero approvals.",
+  "repo": "acme/app",
+  "window": {
+    "from": "2026-03-01",
+    "to": "2026-03-10"
+  },
+  "routes": {
+    "/repos/acme/app": {
+      "id": 1,
+      "name": "app",
+      "full_name": "acme/app",
+      "default_branch": "main"
+    },
+    "/repos/acme/app/pulls": [
+      {
+        "number": 201,
+        "title": "PROJ-101 Add billing webhook handler",
+        "html_url": "https://github.com/acme/app/pull/201",
+        "state": "closed",
+        "user": {
+          "login": "alice"
+        },
+        "merged_at": "2026-03-05T14:00:00Z",
+        "updated_at": "2026-03-05T14:00:00Z",
+        "merge_commit_sha": "merge201",
+        "base": {
+          "ref": "main"
+        },
+        "head": {
+          "sha": "head201",
+          "ref": "feat/PROJ-101-webhook"
+        },
+        "labels": []
+      }
+    ],
+    "/repos/acme/app/pulls/201": {
+      "number": 201,
+      "title": "PROJ-101 Add billing webhook handler",
+      "body": "Implements PROJ-101",
+      "html_url": "https://github.com/acme/app/pull/201",
+      "state": "closed",
+      "user": {
+        "login": "alice"
+      },
+      "merged_by": {
+        "login": "release-bot"
+      },
+      "merged_at": "2026-03-05T14:00:00Z",
+      "merge_commit_sha": "merge201",
+      "base": {
+        "ref": "main"
+      },
+      "head": {
+        "sha": "head201",
+        "ref": "feat/PROJ-101-webhook"
+      },
+      "labels": []
+    },
+    "/repos/acme/app/pulls/201/commits": [
+      {
+        "sha": "head201"
+      }
+    ],
+    "/repos/acme/app/pulls/201/reviews": [
+      {
+        "id": 1,
+        "user": {
+          "login": "bob"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-03-05T13:30:00Z",
+        "commit_id": "head201"
+      }
+    ],
+    "/repos/acme/app/commits/head201/check-runs": {
+      "total_count": 1,
+      "check_runs": [
+        {
+          "id": 10,
+          "name": "ci",
+          "status": "completed",
+          "conclusion": "success",
+          "completed_at": "2026-03-05T13:50:00Z",
+          "app": {
+            "id": 1
+          }
+        }
+      ]
+    },
+    "/repos/acme/app/commits": [
+      {
+        "sha": "merge201",
+        "html_url": "https://github.com/acme/app/commit/merge201",
+        "author": {
+          "login": "alice"
+        },
+        "committer": {
+          "login": "release-bot"
+        },
+        "commit": {
+          "message": "Merge pull request #201",
+          "author": {
+            "name": "Alice",
+            "date": "2026-03-05T14:00:00Z"
+          },
+          "committer": {
+            "name": "Release Bot",
+            "date": "2026-03-05T14:00:00Z"
+          }
+        }
+      }
+    ],
+    "/repos/acme/app/commits/head201/statuses": [],
+    "/repos/acme/app/activity": [
+      {
+        "id": 9201,
+        "before": "base-before-201",
+        "after": "merge201",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-03-05T14:00:00Z",
+        "activity_type": "pr_merge",
+        "actor": {
+          "login": "release-bot"
+        }
+      },
+      {
+        "id": 9000,
+        "before": "0000000000000000000000000000000000000000",
+        "after": "initial-commit",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-01-30T00:00:00Z",
+        "activity_type": "push",
+        "actor": {
+          "login": "repo-owner"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+id: no_approval
+title: Change merged without independent approval
+controls:
+  - SOC2:CC8.1
+  - ISO27001:A.8.32
+when:
+  change_type: pull_request
+  valid_approval_count: 0
+explain: "PR #{number} ('{title}') by {author} was merged by {merged_by} at {merged_at} with no valid pre-merge approval from an eligible reviewer other than the author."

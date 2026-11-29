@@ -1,0 +1,173 @@
+{
+  "description": "Negative fixture for direct_push: all commits on main belong to merged PR #502 (including rebased commit via /commits/{sha}/pulls).",
+  "repo": "acme/app",
+  "window": {
+    "from": "2026-03-01",
+    "to": "2026-03-10"
+  },
+  "routes": {
+    "/repos/acme/app": {
+      "id": 1,
+      "name": "app",
+      "full_name": "acme/app",
+      "default_branch": "main"
+    },
+    "/repos/acme/app/pulls": [
+      {
+        "number": 502,
+        "title": "PROJ-502 Rebased multi-commit PR",
+        "html_url": "https://github.com/acme/app/pull/502",
+        "state": "closed",
+        "user": {
+          "login": "alice"
+        },
+        "merged_at": "2026-03-08T16:00:00Z",
+        "updated_at": "2026-03-08T16:00:00Z",
+        "merge_commit_sha": "rebased-tip-502",
+        "base": {
+          "ref": "main"
+        },
+        "head": {
+          "sha": "orig-head-502",
+          "ref": "feat/PROJ-502"
+        },
+        "labels": []
+      }
+    ],
+    "/repos/acme/app/pulls/502": {
+      "number": 502,
+      "title": "PROJ-502 Rebased multi-commit PR",
+      "body": "",
+      "html_url": "https://github.com/acme/app/pull/502",
+      "state": "closed",
+      "user": {
+        "login": "alice"
+      },
+      "merged_by": {
+        "login": "bob"
+      },
+      "merged_at": "2026-03-08T16:00:00Z",
+      "merge_commit_sha": "rebased-tip-502",
+      "base": {
+        "ref": "main"
+      },
+      "head": {
+        "sha": "orig-head-502",
+        "ref": "feat/PROJ-502"
+      },
+      "labels": []
+    },
+    "/repos/acme/app/pulls/502/commits": [
+      {
+        "sha": "orig-part1-502"
+      },
+      {
+        "sha": "orig-head-502"
+      }
+    ],
+    "/repos/acme/app/pulls/502/reviews": [
+      {
+        "id": 52,
+        "user": {
+          "login": "bob"
+        },
+        "state": "APPROVED",
+        "submitted_at": "2026-03-08T15:50:00Z",
+        "commit_id": "orig-head-502"
+      }
+    ],
+    "/repos/acme/app/commits/orig-head-502/check-runs": {
+      "total_count": 1,
+      "check_runs": [
+        {
+          "id": 52,
+          "name": "ci",
+          "status": "completed",
+          "conclusion": "success",
+          "completed_at": "2026-03-08T15:55:00Z",
+          "app": {
+            "id": 1
+          }
+        }
+      ]
+    },
+    "/repos/acme/app/commits": [
+      {
+        "sha": "rebased-part1-502",
+        "html_url": "https://github.com/acme/app/commit/rebased-part1-502",
+        "author": {
+          "login": "alice"
+        },
+        "committer": {
+          "login": "bob"
+        },
+        "commit": {
+          "message": "PROJ-502 Part 1",
+          "author": {
+            "name": "Alice",
+            "date": "2026-03-08T16:00:00Z"
+          },
+          "committer": {
+            "name": "Bob",
+            "date": "2026-03-08T16:00:00Z"
+          }
+        }
+      },
+      {
+        "sha": "rebased-tip-502",
+        "html_url": "https://github.com/acme/app/commit/rebased-tip-502",
+        "author": {
+          "login": "alice"
+        },
+        "committer": {
+          "login": "bob"
+        },
+        "commit": {
+          "message": "PROJ-502 Part 2",
+          "author": {
+            "name": "Alice",
+            "date": "2026-03-08T16:00:00Z"
+          },
+          "committer": {
+            "name": "Bob",
+            "date": "2026-03-08T16:00:00Z"
+          }
+        }
+      }
+    ],
+    "/repos/acme/app/commits/rebased-part1-502/pulls": [
+      {
+        "number": 502,
+        "merged_at": "2026-03-08T16:00:00Z",
+        "base": {
+          "ref": "main"
+        }
+      }
+    ],
+    "/repos/acme/app/commits/orig-head-502/statuses": [],
+    "/repos/acme/app/activity": [
+      {
+        "id": 9502,
+        "before": "base-before-502",
+        "after": "rebased-tip-502",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-03-08T16:00:00Z",
+        "activity_type": "pr_merge",
+        "actor": {
+          "login": "bob"
+        }
+      },
+      {
+        "id": 9000,
+        "before": "0000000000000000000000000000000000000000",
+        "after": "initial-commit",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-01-30T00:00:00Z",
+        "activity_type": "push",
+        "actor": {
+          "login": "repo-owner"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+id: no_review_ai_assisted
+title: AI-assisted change merged without independent approval
+controls:
+  - SOC2:CC8.1
+  - ISO27001:A.8.32
+when:
+  ai_assisted: "yes"
+  valid_approval_count: 0
+explain: "Change {url} ('{title}') authored by {author} was identified as AI-assisted ({ai_evidence}) and merged at {merged_at} without a valid pre-merge approval from a different person."

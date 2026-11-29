@@ -1,0 +1,122 @@
+{
+  "description": "Negative fixture for copilot_trailer: commit has no Copilot trailer.",
+  "repo": "acme/app",
+  "window": {
+    "from": "2026-03-01",
+    "to": "2026-03-10"
+  },
+  "routes": {
+    "/repos/acme/app": {
+      "id": 1,
+      "name": "app",
+      "full_name": "acme/app",
+      "default_branch": "main"
+    },
+    "/repos/acme/app/pulls": [
+      {
+        "number": 704,
+        "title": "Fix extension error",
+        "html_url": "https://github.com/acme/app/pull/704",
+        "state": "closed",
+        "user": {
+          "login": "alice"
+        },
+        "merged_at": "2026-03-05T10:00:00Z",
+        "updated_at": "2026-03-05T10:00:00Z",
+        "merge_commit_sha": "merge704",
+        "base": {
+          "ref": "main"
+        },
+        "head": {
+          "sha": "head704",
+          "ref": "fix/ext"
+        },
+        "labels": []
+      }
+    ],
+    "/repos/acme/app/pulls/704": {
+      "number": 704,
+      "title": "Fix extension error",
+      "body": "",
+      "html_url": "https://github.com/acme/app/pull/704",
+      "state": "closed",
+      "user": {
+        "login": "alice"
+      },
+      "merged_by": {
+        "login": "bob"
+      },
+      "merged_at": "2026-03-05T10:00:00Z",
+      "merge_commit_sha": "merge704",
+      "base": {
+        "ref": "main"
+      },
+      "head": {
+        "sha": "head704",
+        "ref": "fix/ext"
+      },
+      "labels": []
+    },
+    "/repos/acme/app/pulls/704/commits": [
+      {
+        "sha": "head704abcdef",
+        "author": {
+          "login": "alice"
+        },
+        "commit": {
+          "message": "Fix extension error",
+          "author": {
+            "name": "Alice",
+            "date": "2026-03-05T09:50:00Z"
+          }
+        }
+      }
+    ],
+    "/repos/acme/app/pulls/704/files": [
+      {
+        "filename": "src/ext.go"
+      }
+    ],
+    "/repos/acme/app/pulls/704/reviews": [
+      {
+        "id": 74,
+        "user": {
+          "login": "bob"
+        },
+        "state": "APPROVED",
+        "submitted_at": "2026-03-05T09:55:00Z",
+        "commit_id": "head704"
+      }
+    ],
+    "/repos/acme/app/commits/head704/check-runs": {
+      "total_count": 0,
+      "check_runs": []
+    },
+    "/repos/acme/app/commits": [],
+    "/repos/acme/app/commits/head704/statuses": [],
+    "/repos/acme/app/activity": [
+      {
+        "id": 9704,
+        "before": "base-before-704",
+        "after": "merge704",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-03-05T10:00:00Z",
+        "activity_type": "pr_merge",
+        "actor": {
+          "login": "bob"
+        }
+      },
+      {
+        "id": 9000,
+        "before": "0000000000000000000000000000000000000000",
+        "after": "initial-commit",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-01-30T00:00:00Z",
+        "activity_type": "push",
+        "actor": {
+          "login": "repo-owner"
+        }
+      }
+    ]
+  }
+}

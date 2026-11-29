@@ -1,0 +1,6 @@
+id: agent_trace_record
+pattern:
+  type: changed_path
+  path_prefix: ".agent-trace/"
+confidence: medium
+source: "https://agent-trace.dev/ (Agent Trace record format; the spec leaves storage to implementations, so this path is a community convention, hence medium confidence) + https://github.com/repowise-dev/repowise/blob/main/docs/layers/ATTRIBUTION.md (documents Agent Trace as '.agent-trace/traces.jsonl records committed to the repository') + https://github.com/PratikBali/fintrack/commit/c9f0031d418d4ae0bcd0f8a8b5f18848c29fd5f1 (real commit adding .agent-trace/traces.jsonl)"

@@ -1,0 +1,122 @@
+{
+  "description": "Negative fixture for devin_bot_author: PR authored by dependabot[bot] (not an AI coding agent).",
+  "repo": "acme/app",
+  "window": {
+    "from": "2026-03-01",
+    "to": "2026-03-10"
+  },
+  "routes": {
+    "/repos/acme/app": {
+      "id": 1,
+      "name": "app",
+      "full_name": "acme/app",
+      "default_branch": "main"
+    },
+    "/repos/acme/app/pulls": [
+      {
+        "number": 710,
+        "title": "Bump deps",
+        "html_url": "https://github.com/acme/app/pull/710",
+        "state": "closed",
+        "user": {
+          "login": "dependabot[bot]"
+        },
+        "merged_at": "2026-03-05T10:00:00Z",
+        "updated_at": "2026-03-05T10:00:00Z",
+        "merge_commit_sha": "merge710",
+        "base": {
+          "ref": "main"
+        },
+        "head": {
+          "sha": "head710",
+          "ref": "dependabot/pip/pytest"
+        },
+        "labels": []
+      }
+    ],
+    "/repos/acme/app/pulls/710": {
+      "number": 710,
+      "title": "Bump deps",
+      "body": "",
+      "html_url": "https://github.com/acme/app/pull/710",
+      "state": "closed",
+      "user": {
+        "login": "dependabot[bot]"
+      },
+      "merged_by": {
+        "login": "bob"
+      },
+      "merged_at": "2026-03-05T10:00:00Z",
+      "merge_commit_sha": "merge710",
+      "base": {
+        "ref": "main"
+      },
+      "head": {
+        "sha": "head710",
+        "ref": "dependabot/pip/pytest"
+      },
+      "labels": []
+    },
+    "/repos/acme/app/pulls/710/commits": [
+      {
+        "sha": "head710abcdef",
+        "author": {
+          "login": "dependabot[bot]"
+        },
+        "commit": {
+          "message": "Bump deps",
+          "author": {
+            "name": "dependabot[bot]",
+            "date": "2026-03-05T09:50:00Z"
+          }
+        }
+      }
+    ],
+    "/repos/acme/app/pulls/710/files": [
+      {
+        "filename": "pyproject.toml"
+      }
+    ],
+    "/repos/acme/app/pulls/710/reviews": [
+      {
+        "id": 710,
+        "user": {
+          "login": "bob"
+        },
+        "state": "APPROVED",
+        "submitted_at": "2026-03-05T09:55:00Z",
+        "commit_id": "head710"
+      }
+    ],
+    "/repos/acme/app/commits/head710/check-runs": {
+      "total_count": 0,
+      "check_runs": []
+    },
+    "/repos/acme/app/commits": [],
+    "/repos/acme/app/commits/head710/statuses": [],
+    "/repos/acme/app/activity": [
+      {
+        "id": 9710,
+        "before": "base-before-710",
+        "after": "merge710",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-03-05T10:00:00Z",
+        "activity_type": "pr_merge",
+        "actor": {
+          "login": "bob"
+        }
+      },
+      {
+        "id": 9000,
+        "before": "0000000000000000000000000000000000000000",
+        "after": "initial-commit",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-01-30T00:00:00Z",
+        "activity_type": "push",
+        "actor": {
+          "login": "repo-owner"
+        }
+      }
+    ]
+  }
+}

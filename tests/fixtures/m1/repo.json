@@ -1,0 +1,7 @@
+{
+  "id": 123456,
+  "name": "sample-service",
+  "full_name": "acme/sample-service",
+  "default_branch": "main",
+  "private": false
+}

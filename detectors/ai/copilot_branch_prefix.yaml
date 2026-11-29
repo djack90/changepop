@@ -1,0 +1,7 @@
+id: copilot_branch_prefix
+pattern:
+  type: branch_prefix
+  prefixes:
+    - "copilot/"
+confidence: high
+source: "https://github.com/cli/cli/pull/12836 (Copilot-authored PR from branch 'copilot/fix-gh-review-lab-error-message') + https://github.com/cli/cli/pull/13784 (Copilot-authored PR from branch 'copilot/support-antigravity-cli-and-antigravity20')"

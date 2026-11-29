@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "user": {"login": "dismissed-reviewer"},
+    "state": "DISMISSED",
+    "submitted_at": "2026-02-28T20:00:00Z",
+    "commit_id": "sha101-old"
+  },
+  {
+    "id": 2,
+    "user": {"login": "superseded-reviewer"},
+    "state": "APPROVED",
+    "submitted_at": "2026-02-28T21:00:00Z",
+    "commit_id": "sha101"
+  },
+  {
+    "id": 3,
+    "user": {"login": "superseded-reviewer"},
+    "state": "CHANGES_REQUESTED",
+    "submitted_at": "2026-02-28T22:00:00Z",
+    "commit_id": "sha101"
+  },
+  {
+    "id": 4,
+    "user": {"login": "reviewer-two"},
+    "state": "APPROVED",
+    "submitted_at": "2026-02-28T23:30:00Z",
+    "commit_id": "sha101"
+  },
+  {
+    "id": 5,
+    "user": {"login": "reviewer-one"},
+    "state": "APPROVED",
+    "submitted_at": "2026-02-28T23:10:00Z",
+    "commit_id": "sha101"
+  },
+  {
+    "id": 6,
+    "user": {"login": "reviewer-one"},
+    "state": "COMMENTED",
+    "submitted_at": "2026-02-28T23:45:00Z",
+    "commit_id": "sha101"
+  }
+]

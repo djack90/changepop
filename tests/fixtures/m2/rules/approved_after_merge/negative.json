@@ -1,0 +1,140 @@
+{
+  "description": "Negative fixture for approved_after_merge: PR #402 approved by bob at 11:50:00Z before merge at 12:00:00Z.",
+  "repo": "acme/app",
+  "window": {
+    "from": "2026-03-01",
+    "to": "2026-03-10"
+  },
+  "routes": {
+    "/repos/acme/app": {
+      "id": 1,
+      "name": "app",
+      "full_name": "acme/app",
+      "default_branch": "main"
+    },
+    "/repos/acme/app/pulls": [
+      {
+        "number": 402,
+        "title": "PROJ-402 Approved prior to merge",
+        "html_url": "https://github.com/acme/app/pull/402",
+        "state": "closed",
+        "user": {
+          "login": "alice"
+        },
+        "merged_at": "2026-03-07T12:00:00Z",
+        "updated_at": "2026-03-07T12:00:00Z",
+        "merge_commit_sha": "merge402",
+        "base": {
+          "ref": "main"
+        },
+        "head": {
+          "sha": "head402",
+          "ref": "feat/PROJ-402"
+        },
+        "labels": []
+      }
+    ],
+    "/repos/acme/app/pulls/402": {
+      "number": 402,
+      "title": "PROJ-402 Approved prior to merge",
+      "body": "",
+      "html_url": "https://github.com/acme/app/pull/402",
+      "state": "closed",
+      "user": {
+        "login": "alice"
+      },
+      "merged_by": {
+        "login": "bob"
+      },
+      "merged_at": "2026-03-07T12:00:00Z",
+      "merge_commit_sha": "merge402",
+      "base": {
+        "ref": "main"
+      },
+      "head": {
+        "sha": "head402",
+        "ref": "feat/PROJ-402"
+      },
+      "labels": []
+    },
+    "/repos/acme/app/pulls/402/commits": [
+      {
+        "sha": "head402"
+      }
+    ],
+    "/repos/acme/app/pulls/402/reviews": [
+      {
+        "id": 42,
+        "user": {
+          "login": "bob"
+        },
+        "state": "APPROVED",
+        "submitted_at": "2026-03-07T11:50:00Z",
+        "commit_id": "head402"
+      }
+    ],
+    "/repos/acme/app/commits/head402/check-runs": {
+      "total_count": 1,
+      "check_runs": [
+        {
+          "id": 42,
+          "name": "ci",
+          "status": "completed",
+          "conclusion": "success",
+          "completed_at": "2026-03-07T11:55:00Z",
+          "app": {
+            "id": 1
+          }
+        }
+      ]
+    },
+    "/repos/acme/app/commits": [
+      {
+        "sha": "merge402",
+        "html_url": "https://github.com/acme/app/commit/merge402",
+        "author": {
+          "login": "alice"
+        },
+        "committer": {
+          "login": "bob"
+        },
+        "commit": {
+          "message": "Merge pull request #402",
+          "author": {
+            "name": "Alice",
+            "date": "2026-03-07T12:00:00Z"
+          },
+          "committer": {
+            "name": "Bob",
+            "date": "2026-03-07T12:00:00Z"
+          }
+        }
+      }
+    ],
+    "/repos/acme/app/commits/head402/statuses": [],
+    "/repos/acme/app/activity": [
+      {
+        "id": 9402,
+        "before": "base-before-402",
+        "after": "merge402",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-03-07T12:00:00Z",
+        "activity_type": "pr_merge",
+        "actor": {
+          "login": "bob"
+        }
+      },
+      {
+        "id": 9000,
+        "before": "0000000000000000000000000000000000000000",
+        "after": "initial-commit",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-01-30T00:00:00Z",
+        "activity_type": "push",
+        "actor": {
+          "login": "repo-owner"
+        }
+      }
+    ]
+  }
+}

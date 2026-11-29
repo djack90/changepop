@@ -1,0 +1,11 @@
+{
+  "number": 101,
+  "title": "Merged at exact start of window",
+  "html_url": "https://github.com/acme/sample-service/pull/101",
+  "state": "closed",
+  "user": {"login": "alice"},
+  "merged_by": {"login": "release-bot"},
+  "merged_at": "2026-03-01T00:00:00Z",
+  "base": {"ref": "main"},
+  "head": {"sha": "sha101"}
+}

@@ -1,0 +1,155 @@
+{
+  "description": "Negative fixture for no_review_ai_assisted: AI-assisted PR #602 approved by bob before merge.",
+  "repo": "acme/app",
+  "window": {
+    "from": "2026-03-01",
+    "to": "2026-03-10"
+  },
+  "routes": {
+    "/repos/acme/app": {
+      "id": 1,
+      "name": "app",
+      "full_name": "acme/app",
+      "default_branch": "main"
+    },
+    "/repos/acme/app/pulls": [
+      {
+        "number": 602,
+        "title": "PROJ-602 Refactor auth middleware with review",
+        "html_url": "https://github.com/acme/app/pull/602",
+        "state": "closed",
+        "user": {
+          "login": "Copilot"
+        },
+        "merged_at": "2026-03-09T11:00:00Z",
+        "updated_at": "2026-03-09T11:00:00Z",
+        "merge_commit_sha": "merge602",
+        "base": {
+          "ref": "main"
+        },
+        "head": {
+          "sha": "head602",
+          "ref": "copilot/fix-auth"
+        },
+        "labels": []
+      }
+    ],
+    "/repos/acme/app/pulls/602": {
+      "number": 602,
+      "title": "PROJ-602 Refactor auth middleware with review",
+      "body": "",
+      "html_url": "https://github.com/acme/app/pull/602",
+      "state": "closed",
+      "user": {
+        "login": "Copilot"
+      },
+      "merged_by": {
+        "login": "bob"
+      },
+      "merged_at": "2026-03-09T11:00:00Z",
+      "merge_commit_sha": "merge602",
+      "base": {
+        "ref": "main"
+      },
+      "head": {
+        "sha": "head602",
+        "ref": "copilot/fix-auth"
+      },
+      "labels": []
+    },
+    "/repos/acme/app/pulls/602/commits": [
+      {
+        "sha": "head602",
+        "author": {
+          "login": "Copilot"
+        },
+        "commit": {
+          "message": "Refactor auth middleware",
+          "author": {
+            "name": "Copilot",
+            "date": "2026-03-09T10:40:00Z"
+          }
+        }
+      }
+    ],
+    "/repos/acme/app/pulls/602/files": [
+      {
+        "filename": "src/auth.py"
+      }
+    ],
+    "/repos/acme/app/pulls/602/reviews": [
+      {
+        "id": 62,
+        "user": {
+          "login": "bob"
+        },
+        "state": "APPROVED",
+        "submitted_at": "2026-03-09T10:50:00Z",
+        "commit_id": "head602"
+      }
+    ],
+    "/repos/acme/app/commits/head602/check-runs": {
+      "total_count": 1,
+      "check_runs": [
+        {
+          "id": 62,
+          "name": "ci",
+          "status": "completed",
+          "conclusion": "success",
+          "completed_at": "2026-03-09T10:55:00Z",
+          "app": {
+            "id": 1
+          }
+        }
+      ]
+    },
+    "/repos/acme/app/commits": [
+      {
+        "sha": "merge602",
+        "html_url": "https://github.com/acme/app/commit/merge602",
+        "author": {
+          "login": "Copilot"
+        },
+        "committer": {
+          "login": "bob"
+        },
+        "commit": {
+          "message": "Merge pull request #602",
+          "author": {
+            "name": "Copilot",
+            "date": "2026-03-09T11:00:00Z"
+          },
+          "committer": {
+            "name": "Bob",
+            "date": "2026-03-09T11:00:00Z"
+          }
+        }
+      }
+    ],
+    "/repos/acme/app/commits/head602/statuses": [],
+    "/repos/acme/app/activity": [
+      {
+        "id": 9602,
+        "before": "base-before-602",
+        "after": "merge602",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-03-09T11:00:00Z",
+        "activity_type": "pr_merge",
+        "actor": {
+          "login": "bob"
+        }
+      },
+      {
+        "id": 9000,
+        "before": "0000000000000000000000000000000000000000",
+        "after": "initial-commit",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-01-30T00:00:00Z",
+        "activity_type": "push",
+        "actor": {
+          "login": "repo-owner"
+        }
+      }
+    ]
+  }
+}

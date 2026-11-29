@@ -1,0 +1,30 @@
+[build-system]
+requires = []
+build-backend = "backend"
+backend-path = ["_build_backend"]
+
+[project]
+name = "changepop"
+version = "0.1.0"
+description = "Produce a complete, reproducible SOC 2 (CC8.1) and ISO 27001 (A.8.32) change-management population from GitHub."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+changepop = "changepop.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

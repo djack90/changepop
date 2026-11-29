@@ -1,0 +1,21 @@
+# Organization Change-Management Policy for changepop
+# Field names use plain English so non-developers can update them without changing code.
+
+# Optional override for the repository's default branch.
+# Leave blank to use the default branch configured in GitHub.
+default_branch: ""
+
+# People (GitHub usernames) or GitHub teams (org/team-slug) whose approvals count.
+# Leave both lists empty if any reviewer other than the PR author counts as an approver.
+allowed_approvers:
+  users: []
+  teams: []
+
+# GitHub pull request label that marks an emergency change.
+emergency_label: "emergency"
+
+# Pattern used to extract a ticket or issue reference from PR title, branch name, PR body, or commit message.
+ticket_pattern: "([A-Z][A-Z0-9]+-\\d+|#\\d+)"
+
+# Whether an approval must be on the final commit SHA merged (if true, approvals prior to new commits do not count).
+require_approval_on_latest_commit: false

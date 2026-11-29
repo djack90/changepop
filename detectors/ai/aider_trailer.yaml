@@ -1,0 +1,6 @@
+id: aider_trailer
+pattern:
+  type: commit_trailer
+  regex: '(?im)^Co-authored-by:\s*aider\b[^\r\n]*'
+confidence: high
+source: "https://aider.chat/docs/git.html#commit-attribution (aider adds this Co-authored-by trailer only when run with --attribute-co-authored-by; its default attribution, an '(aider)' suffix on the git author/committer name, is not matched by this detector) + https://github.com/NEXT876/MediaVault/commit/b4233bf80a20c4c7451977570f81347b57f27922 (real commit with 'Co-authored-by: aider (<model>) <aider@aider.chat>')"

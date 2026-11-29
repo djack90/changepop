@@ -1,0 +1,122 @@
+{
+  "description": "Positive fixture for aider_trailer: commit contains Co-authored-by: aider.",
+  "repo": "acme/app",
+  "window": {
+    "from": "2026-03-01",
+    "to": "2026-03-10"
+  },
+  "routes": {
+    "/repos/acme/app": {
+      "id": 1,
+      "name": "app",
+      "full_name": "acme/app",
+      "default_branch": "main"
+    },
+    "/repos/acme/app/pulls": [
+      {
+        "number": 705,
+        "title": "Refactor CLI flags",
+        "html_url": "https://github.com/acme/app/pull/705",
+        "state": "closed",
+        "user": {
+          "login": "alice"
+        },
+        "merged_at": "2026-03-05T10:00:00Z",
+        "updated_at": "2026-03-05T10:00:00Z",
+        "merge_commit_sha": "merge705",
+        "base": {
+          "ref": "main"
+        },
+        "head": {
+          "sha": "head705",
+          "ref": "feat/flags"
+        },
+        "labels": []
+      }
+    ],
+    "/repos/acme/app/pulls/705": {
+      "number": 705,
+      "title": "Refactor CLI flags",
+      "body": "",
+      "html_url": "https://github.com/acme/app/pull/705",
+      "state": "closed",
+      "user": {
+        "login": "alice"
+      },
+      "merged_by": {
+        "login": "bob"
+      },
+      "merged_at": "2026-03-05T10:00:00Z",
+      "merge_commit_sha": "merge705",
+      "base": {
+        "ref": "main"
+      },
+      "head": {
+        "sha": "head705",
+        "ref": "feat/flags"
+      },
+      "labels": []
+    },
+    "/repos/acme/app/pulls/705/commits": [
+      {
+        "sha": "head705abcdef",
+        "author": {
+          "login": "alice"
+        },
+        "commit": {
+          "message": "Refactor CLI flags\n\nCo-authored-by: aider (gpt-4o) <aider@aider.chat>",
+          "author": {
+            "name": "Alice",
+            "date": "2026-03-05T09:50:00Z"
+          }
+        }
+      }
+    ],
+    "/repos/acme/app/pulls/705/files": [
+      {
+        "filename": "src/cli.py"
+      }
+    ],
+    "/repos/acme/app/pulls/705/reviews": [
+      {
+        "id": 75,
+        "user": {
+          "login": "bob"
+        },
+        "state": "APPROVED",
+        "submitted_at": "2026-03-05T09:55:00Z",
+        "commit_id": "head705"
+      }
+    ],
+    "/repos/acme/app/commits/head705/check-runs": {
+      "total_count": 0,
+      "check_runs": []
+    },
+    "/repos/acme/app/commits": [],
+    "/repos/acme/app/commits/head705/statuses": [],
+    "/repos/acme/app/activity": [
+      {
+        "id": 9705,
+        "before": "base-before-705",
+        "after": "merge705",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-03-05T10:00:00Z",
+        "activity_type": "pr_merge",
+        "actor": {
+          "login": "bob"
+        }
+      },
+      {
+        "id": 9000,
+        "before": "0000000000000000000000000000000000000000",
+        "after": "initial-commit",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-01-30T00:00:00Z",
+        "activity_type": "push",
+        "actor": {
+          "login": "repo-owner"
+        }
+      }
+    ]
+  }
+}

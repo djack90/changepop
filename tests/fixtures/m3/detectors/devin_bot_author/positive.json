@@ -1,0 +1,122 @@
+{
+  "description": "Positive fixture for devin_bot_author: PR authored by devin-ai-integration[bot].",
+  "repo": "acme/app",
+  "window": {
+    "from": "2026-03-01",
+    "to": "2026-03-10"
+  },
+  "routes": {
+    "/repos/acme/app": {
+      "id": 1,
+      "name": "app",
+      "full_name": "acme/app",
+      "default_branch": "main"
+    },
+    "/repos/acme/app/pulls": [
+      {
+        "number": 709,
+        "title": "Add endpoint tests",
+        "html_url": "https://github.com/acme/app/pull/709",
+        "state": "closed",
+        "user": {
+          "login": "devin-ai-integration[bot]"
+        },
+        "merged_at": "2026-03-05T10:00:00Z",
+        "updated_at": "2026-03-05T10:00:00Z",
+        "merge_commit_sha": "merge709",
+        "base": {
+          "ref": "main"
+        },
+        "head": {
+          "sha": "head709",
+          "ref": "feat/tests"
+        },
+        "labels": []
+      }
+    ],
+    "/repos/acme/app/pulls/709": {
+      "number": 709,
+      "title": "Add endpoint tests",
+      "body": "",
+      "html_url": "https://github.com/acme/app/pull/709",
+      "state": "closed",
+      "user": {
+        "login": "devin-ai-integration[bot]"
+      },
+      "merged_by": {
+        "login": "bob"
+      },
+      "merged_at": "2026-03-05T10:00:00Z",
+      "merge_commit_sha": "merge709",
+      "base": {
+        "ref": "main"
+      },
+      "head": {
+        "sha": "head709",
+        "ref": "feat/tests"
+      },
+      "labels": []
+    },
+    "/repos/acme/app/pulls/709/commits": [
+      {
+        "sha": "head709abcdef",
+        "author": {
+          "login": "devin-ai-integration[bot]"
+        },
+        "commit": {
+          "message": "Add endpoint tests",
+          "author": {
+            "name": "devin-ai-integration[bot]",
+            "date": "2026-03-05T09:50:00Z"
+          }
+        }
+      }
+    ],
+    "/repos/acme/app/pulls/709/files": [
+      {
+        "filename": "tests/test_api.py"
+      }
+    ],
+    "/repos/acme/app/pulls/709/reviews": [
+      {
+        "id": 79,
+        "user": {
+          "login": "bob"
+        },
+        "state": "APPROVED",
+        "submitted_at": "2026-03-05T09:55:00Z",
+        "commit_id": "head709"
+      }
+    ],
+    "/repos/acme/app/commits/head709/check-runs": {
+      "total_count": 0,
+      "check_runs": []
+    },
+    "/repos/acme/app/commits": [],
+    "/repos/acme/app/commits/head709/statuses": [],
+    "/repos/acme/app/activity": [
+      {
+        "id": 9709,
+        "before": "base-before-709",
+        "after": "merge709",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-03-05T10:00:00Z",
+        "activity_type": "pr_merge",
+        "actor": {
+          "login": "bob"
+        }
+      },
+      {
+        "id": 9000,
+        "before": "0000000000000000000000000000000000000000",
+        "after": "initial-commit",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-01-30T00:00:00Z",
+        "activity_type": "push",
+        "actor": {
+          "login": "repo-owner"
+        }
+      }
+    ]
+  }
+}

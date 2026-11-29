@@ -1,0 +1,148 @@
+{
+  "description": "Positive fixture for self_approved: PR #301 by alice merged by alice with no independent approver.",
+  "repo": "acme/app",
+  "window": {
+    "from": "2026-03-01",
+    "to": "2026-03-10"
+  },
+  "routes": {
+    "/repos/acme/app": {
+      "id": 1,
+      "name": "app",
+      "full_name": "acme/app",
+      "default_branch": "main"
+    },
+    "/repos/acme/app/pulls": [
+      {
+        "number": 301,
+        "title": "PROJ-301 Hotfix config typo",
+        "html_url": "https://github.com/acme/app/pull/301",
+        "state": "closed",
+        "user": {
+          "login": "alice"
+        },
+        "merged_at": "2026-03-06T10:00:00Z",
+        "updated_at": "2026-03-06T10:00:00Z",
+        "merge_commit_sha": "merge301",
+        "base": {
+          "ref": "main"
+        },
+        "head": {
+          "sha": "head301",
+          "ref": "fix/PROJ-301"
+        },
+        "labels": [
+          {
+            "name": "emergency"
+          }
+        ]
+      }
+    ],
+    "/repos/acme/app/pulls/301": {
+      "number": 301,
+      "title": "PROJ-301 Hotfix config typo",
+      "body": "",
+      "html_url": "https://github.com/acme/app/pull/301",
+      "state": "closed",
+      "user": {
+        "login": "alice"
+      },
+      "merged_by": {
+        "login": "alice"
+      },
+      "merged_at": "2026-03-06T10:00:00Z",
+      "merge_commit_sha": "merge301",
+      "base": {
+        "ref": "main"
+      },
+      "head": {
+        "sha": "head301",
+        "ref": "fix/PROJ-301"
+      },
+      "labels": [
+        {
+          "name": "emergency"
+        }
+      ]
+    },
+    "/repos/acme/app/pulls/301/commits": [
+      {
+        "sha": "head301"
+      }
+    ],
+    "/repos/acme/app/pulls/301/reviews": [
+      {
+        "id": 31,
+        "user": {
+          "login": "alice"
+        },
+        "state": "APPROVED",
+        "submitted_at": "2026-03-06T09:58:00Z",
+        "commit_id": "head301"
+      }
+    ],
+    "/repos/acme/app/commits/head301/check-runs": {
+      "total_count": 1,
+      "check_runs": [
+        {
+          "id": 31,
+          "name": "ci",
+          "status": "completed",
+          "conclusion": "success",
+          "completed_at": "2026-03-06T09:59:00Z",
+          "app": {
+            "id": 1
+          }
+        }
+      ]
+    },
+    "/repos/acme/app/commits": [
+      {
+        "sha": "merge301",
+        "html_url": "https://github.com/acme/app/commit/merge301",
+        "author": {
+          "login": "alice"
+        },
+        "committer": {
+          "login": "alice"
+        },
+        "commit": {
+          "message": "Merge pull request #301",
+          "author": {
+            "name": "Alice",
+            "date": "2026-03-06T10:00:00Z"
+          },
+          "committer": {
+            "name": "Alice",
+            "date": "2026-03-06T10:00:00Z"
+          }
+        }
+      }
+    ],
+    "/repos/acme/app/commits/head301/statuses": [],
+    "/repos/acme/app/activity": [
+      {
+        "id": 9301,
+        "before": "base-before-301",
+        "after": "merge301",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-03-06T10:00:00Z",
+        "activity_type": "pr_merge",
+        "actor": {
+          "login": "alice"
+        }
+      },
+      {
+        "id": 9000,
+        "before": "0000000000000000000000000000000000000000",
+        "after": "initial-commit",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-01-30T00:00:00Z",
+        "activity_type": "push",
+        "actor": {
+          "login": "repo-owner"
+        }
+      }
+    ]
+  }
+}

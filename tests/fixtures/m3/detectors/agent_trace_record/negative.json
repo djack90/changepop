@@ -1,0 +1,122 @@
+{
+  "description": "Negative fixture for agent_trace_record: PR modifies only regular source files.",
+  "repo": "acme/app",
+  "window": {
+    "from": "2026-03-01",
+    "to": "2026-03-10"
+  },
+  "routes": {
+    "/repos/acme/app": {
+      "id": 1,
+      "name": "app",
+      "full_name": "acme/app",
+      "default_branch": "main"
+    },
+    "/repos/acme/app/pulls": [
+      {
+        "number": 716,
+        "title": "Implement caching layer",
+        "html_url": "https://github.com/acme/app/pull/716",
+        "state": "closed",
+        "user": {
+          "login": "alice"
+        },
+        "merged_at": "2026-03-05T10:00:00Z",
+        "updated_at": "2026-03-05T10:00:00Z",
+        "merge_commit_sha": "merge716",
+        "base": {
+          "ref": "main"
+        },
+        "head": {
+          "sha": "head716abcdef",
+          "ref": "feat/cache"
+        },
+        "labels": []
+      }
+    ],
+    "/repos/acme/app/pulls/716": {
+      "number": 716,
+      "title": "Implement caching layer",
+      "body": "",
+      "html_url": "https://github.com/acme/app/pull/716",
+      "state": "closed",
+      "user": {
+        "login": "alice"
+      },
+      "merged_by": {
+        "login": "bob"
+      },
+      "merged_at": "2026-03-05T10:00:00Z",
+      "merge_commit_sha": "merge716",
+      "base": {
+        "ref": "main"
+      },
+      "head": {
+        "sha": "head716abcdef",
+        "ref": "feat/cache"
+      },
+      "labels": []
+    },
+    "/repos/acme/app/pulls/716/commits": [
+      {
+        "sha": "head716abcdef",
+        "author": {
+          "login": "alice"
+        },
+        "commit": {
+          "message": "Implement caching layer",
+          "author": {
+            "name": "Alice",
+            "date": "2026-03-05T09:50:00Z"
+          }
+        }
+      }
+    ],
+    "/repos/acme/app/pulls/716/files": [
+      {
+        "filename": "src/cache.py"
+      }
+    ],
+    "/repos/acme/app/pulls/716/reviews": [
+      {
+        "id": 716,
+        "user": {
+          "login": "bob"
+        },
+        "state": "APPROVED",
+        "submitted_at": "2026-03-05T09:55:00Z",
+        "commit_id": "head716abcdef"
+      }
+    ],
+    "/repos/acme/app/commits/head716abcdef/check-runs": {
+      "total_count": 0,
+      "check_runs": []
+    },
+    "/repos/acme/app/commits": [],
+    "/repos/acme/app/commits/head716abcdef/statuses": [],
+    "/repos/acme/app/activity": [
+      {
+        "id": 9716,
+        "before": "base-before-716",
+        "after": "merge716",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-03-05T10:00:00Z",
+        "activity_type": "pr_merge",
+        "actor": {
+          "login": "bob"
+        }
+      },
+      {
+        "id": 9000,
+        "before": "0000000000000000000000000000000000000000",
+        "after": "initial-commit",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-01-30T00:00:00Z",
+        "activity_type": "push",
+        "actor": {
+          "login": "repo-owner"
+        }
+      }
+    ]
+  }
+}

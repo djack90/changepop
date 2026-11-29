@@ -1,0 +1,9 @@
+id: approved_after_merge
+title: Approval submitted after pull request was merged
+controls:
+  - SOC2:CC8.1
+  - ISO27001:A.8.32
+when:
+  change_type: pull_request
+  has_post_merge_approval: true
+explain: "PR #{number} ('{title}') by {author} was merged at {merged_at}, and one or more approvals were submitted after the merge timestamp ({post_merge_approvers})."

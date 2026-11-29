@@ -1,0 +1,145 @@
+{
+  "description": "Positive fixture for no_review_ai_assisted: AI-assisted PR #601 merged with zero approvals.",
+  "repo": "acme/app",
+  "window": {
+    "from": "2026-03-01",
+    "to": "2026-03-10"
+  },
+  "routes": {
+    "/repos/acme/app": {
+      "id": 1,
+      "name": "app",
+      "full_name": "acme/app",
+      "default_branch": "main"
+    },
+    "/repos/acme/app/pulls": [
+      {
+        "number": 601,
+        "title": "PROJ-601 Refactor auth middleware",
+        "html_url": "https://github.com/acme/app/pull/601",
+        "state": "closed",
+        "user": {
+          "login": "alice"
+        },
+        "merged_at": "2026-03-09T10:00:00Z",
+        "updated_at": "2026-03-09T10:00:00Z",
+        "merge_commit_sha": "merge601",
+        "base": {
+          "ref": "main"
+        },
+        "head": {
+          "sha": "head601",
+          "ref": "feat/PROJ-601"
+        },
+        "labels": []
+      }
+    ],
+    "/repos/acme/app/pulls/601": {
+      "number": 601,
+      "title": "PROJ-601 Refactor auth middleware",
+      "body": "",
+      "html_url": "https://github.com/acme/app/pull/601",
+      "state": "closed",
+      "user": {
+        "login": "alice"
+      },
+      "merged_by": {
+        "login": "alice"
+      },
+      "merged_at": "2026-03-09T10:00:00Z",
+      "merge_commit_sha": "merge601",
+      "base": {
+        "ref": "main"
+      },
+      "head": {
+        "sha": "head601",
+        "ref": "feat/PROJ-601"
+      },
+      "labels": []
+    },
+    "/repos/acme/app/pulls/601/commits": [
+      {
+        "sha": "head601",
+        "author": {
+          "login": "alice"
+        },
+        "commit": {
+          "message": "Refactor auth middleware\n\nCo-Authored-By: Claude <noreply@anthropic.com>",
+          "author": {
+            "name": "Alice",
+            "date": "2026-03-09T09:50:00Z"
+          }
+        }
+      }
+    ],
+    "/repos/acme/app/pulls/601/files": [
+      {
+        "filename": "src/auth.py"
+      }
+    ],
+    "/repos/acme/app/pulls/601/reviews": [],
+    "/repos/acme/app/commits/head601/check-runs": {
+      "total_count": 1,
+      "check_runs": [
+        {
+          "id": 61,
+          "name": "ci",
+          "status": "completed",
+          "conclusion": "success",
+          "completed_at": "2026-03-09T09:55:00Z",
+          "app": {
+            "id": 1
+          }
+        }
+      ]
+    },
+    "/repos/acme/app/commits": [
+      {
+        "sha": "merge601",
+        "html_url": "https://github.com/acme/app/commit/merge601",
+        "author": {
+          "login": "alice"
+        },
+        "committer": {
+          "login": "alice"
+        },
+        "commit": {
+          "message": "Merge pull request #601",
+          "author": {
+            "name": "Alice",
+            "date": "2026-03-09T10:00:00Z"
+          },
+          "committer": {
+            "name": "Alice",
+            "date": "2026-03-09T10:00:00Z"
+          }
+        }
+      }
+    ],
+    "/repos/acme/app/commits/head601/statuses": [],
+    "/repos/acme/app/activity": [
+      {
+        "id": 9601,
+        "before": "base-before-601",
+        "after": "merge601",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-03-09T10:00:00Z",
+        "activity_type": "pr_merge",
+        "actor": {
+          "login": "alice"
+        }
+      },
+      {
+        "id": 9000,
+        "before": "0000000000000000000000000000000000000000",
+        "after": "initial-commit",
+        "ref": "refs/heads/main",
+        "timestamp": "2026-01-30T00:00:00Z",
+        "activity_type": "push",
+        "actor": {
+          "login": "repo-owner"
+        }
+      }
+    ]
+  }
+}

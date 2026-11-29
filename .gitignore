@@ -1,0 +1,64 @@
+# Virtual environments
+.venv/
+.venv*/
+venv/
+env/
+ENV/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Build outputs
+build/
+dist/
+*.egg-info/
+*.whl
+
+# Evidence produced by changepop runs (never commit audit evidence or run logs)
+/out*/
+/evidence*/
+/population.csv
+/exceptions.csv
+/completeness.csv
+/completeness.json
+/methodology.csv
+/sample.csv
+/changepop.xlsx
+/manifest.json
+/run_log.json
+/run_log.csv
+/run_manifest.json
+*.log
+
+# Internal planning notes (kept locally, not published)
+/SPEC.md
+
+# Secrets and local environment
+.env
+.env.*
+*.pem
+*.key
+
+# Local tool, editor and agent files
+.claude/
+CLAUDE.local.md
+.cursor/
+.aider*
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

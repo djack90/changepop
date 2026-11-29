@@ -1,0 +1,6 @@
+id: git_ai_notes
+pattern:
+  type: git_notes
+  ref: "refs/notes/ai"
+confidence: high
+source: "https://github.com/git-ai-project/git-ai/blob/main/specs/git_ai_standard_v3.0.0.md (Git AI Standard section 1.1: authorship logs MUST be stored under the refs/notes/ai namespace)"

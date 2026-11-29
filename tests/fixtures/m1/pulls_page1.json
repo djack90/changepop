@@ -1,0 +1,68 @@
+[
+  {
+    "number": 105,
+    "title": "Merged after window",
+    "html_url": "https://github.com/acme/sample-service/pull/105",
+    "state": "closed",
+    "user": {"login": "dev-after"},
+    "merged_at": "2026-03-16T00:00:00Z",
+    "updated_at": "2026-03-16T00:05:00Z",
+    "base": {"ref": "main"},
+    "head": {"sha": "sha105"}
+  },
+  {
+    "number": 104,
+    "title": "Closed without merge",
+    "html_url": "https://github.com/acme/sample-service/pull/104",
+    "state": "closed",
+    "user": {"login": "dev-abandoned"},
+    "merged_at": null,
+    "updated_at": "2026-03-14T12:00:00Z",
+    "base": {"ref": "main"},
+    "head": {"sha": "sha104"}
+  },
+  {
+    "number": 103,
+    "title": "Merged at exact end of window",
+    "html_url": "https://github.com/acme/sample-service/pull/103",
+    "state": "closed",
+    "user": {"login": "bob"},
+    "merged_at": "2026-03-15T23:59:59Z",
+    "updated_at": "2026-03-15T23:59:59Z",
+    "base": {"ref": "main"},
+    "head": {"sha": "sha103"}
+  },
+  {
+    "number": 102,
+    "title": "Target wrong branch",
+    "html_url": "https://github.com/acme/sample-service/pull/102",
+    "state": "closed",
+    "user": {"login": "charlie"},
+    "merged_at": "2026-03-10T10:00:00Z",
+    "updated_at": "2026-03-10T10:00:00Z",
+    "base": {"ref": "release-v1"},
+    "head": {"sha": "sha102"}
+  },
+  {
+    "number": 101,
+    "title": "Merged at exact start of window",
+    "html_url": "https://github.com/acme/sample-service/pull/101",
+    "state": "closed",
+    "user": {"login": "alice"},
+    "merged_at": "2026-03-01T00:00:00Z",
+    "updated_at": "2026-03-01T00:05:00Z",
+    "base": {"ref": "main"},
+    "head": {"sha": "sha101"}
+  },
+  {
+    "number": 100,
+    "title": "Merged before window",
+    "html_url": "https://github.com/acme/sample-service/pull/100",
+    "state": "closed",
+    "user": {"login": "alice"},
+    "merged_at": "2026-02-28T23:59:59Z",
+    "updated_at": "2026-02-28T22:00:00Z",
+    "base": {"ref": "main"},
+    "head": {"sha": "sha100"}
+  }
+]

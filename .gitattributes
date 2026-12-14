@@ -1,0 +1,5 @@
+# Check out every text file with LF line endings on every platform, so rule, detector and
+# policy files hash the same everywhere (manifest.json records their SHA-256).
+* text=auto eol=lf
+*.xlsx binary
+*.whl binary

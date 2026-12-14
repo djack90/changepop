@@ -10,15 +10,16 @@ Produce a complete, reproducible change-management population from GitHub for **
 
 ### 1. Install with `pipx`
 
+Requires Python 3.10 or newer and [pipx](https://pipx.pypa.io/).
+
 ```bash
-pipx install .
+pipx install changepop
 ```
 
-Or install directly from a built wheel:
+To install from a checkout of this repository instead, run this in the repository folder:
 
 ```bash
-python -m pip wheel --no-build-isolation --no-deps . -w dist
-pipx install dist/changepop-0.1.0-py3-none-any.whl
+pipx install .
 ```
 
 ### 2. Authenticate

@@ -86,7 +86,7 @@ def test_every_detector_has_positive_and_negative_fixtures_and_source() -> None:
 def test_m3_detector_positive_and_negative_fixtures(
     detector_id: str, tmp_path: Path
 ) -> None:
-    """Verify positive fixture marks row 'yes (<detector_id>: ...)' and negative fixture marks 'unknown'."""
+    """Verify positive fixture marks row 'yes (<detector_id>, <confidence> confidence: ...)' and negative 'unknown'."""
     all_detectors = load_detectors()
     target_detector = [d for d in all_detectors if d.id == detector_id]
     assert len(target_detector) == 1
@@ -107,8 +107,10 @@ def test_m3_detector_positive_and_negative_fixtures(
     )
 
     assert len(pos_rows) == 1
-    assert pos_rows[0].ai_assisted.startswith("yes (")
-    assert f"{detector_id}:" in pos_rows[0].ai_assisted
+    # Each "yes" names the detector, its confidence from the YAML, and the matched evidence.
+    entry_prefix = f"yes ({detector_id}, {target_detector[0].confidence} confidence: "
+    assert pos_rows[0].ai_assisted.startswith(entry_prefix), pos_rows[0].ai_assisted
+    assert len(pos_rows[0].ai_assisted) > len(entry_prefix) + 1  # evidence is not empty
     assert pos_comp.counts.ai_assisted_count == 1
 
     # Negative fixture
@@ -185,3 +187,25 @@ def test_detector_schema_validation_rejects_invalid_yaml() -> None:
                 "source": "https://example.com",
             }
         )
+
+
+def test_m3_each_yes_entry_carries_its_detectors_confidence() -> None:
+    """A change matched by several detectors lists every one with its own id, confidence and evidence."""
+    from changepop.detectors import ChangeSignalContext, evaluate_ai_detectors
+
+    detectors = {d.id: d for d in load_detectors()}
+    chosen = [detectors["copilot_bot_author"], detectors["agent_trace_record"]]
+    assert {d.confidence for d in chosen} == {"high", "medium"}  # two different levels on purpose
+
+    ctx = ChangeSignalContext(author="Copilot", changed_files=[".agent-trace/traces.jsonl"])
+    flag, evidence, column = evaluate_ai_detectors(chosen, ctx)
+
+    assert flag == "yes"
+    assert column == f"yes ({evidence})"
+    entries = evidence.split("; ")
+    assert len(entries) == 2
+    for det, entry in zip(chosen, entries):
+        assert entry.startswith(f"{det.id}, {det.confidence} confidence: "), entry
+        assert entry.split(" confidence: ", 1)[1].strip()  # the matched evidence itself is shown
+    PopulationRow(number=1, title="t", url="u", author="Copilot", merged_by="m", merged_at="2026-01-01T00:00:00Z",
+                  approvers="", final_check_status="SUCCESS", ticket="", emergency="no", ai_assisted=column)

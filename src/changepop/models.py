@@ -15,7 +15,8 @@ def validate_ai_assisted(value: str) -> str:
     if value == "unknown" or _AI_ASSISTED_RE.match(value or ""):
         return value
     raise ValueError(
-        f"Invalid ai_assisted value {value!r}: must be 'yes (<detector_id>: <evidence>)' or 'unknown'."
+        f"Invalid ai_assisted value {value!r}: must be "
+        "'yes (<detector_id>, <confidence> confidence: <evidence>)' or 'unknown'."
     )
 
 
@@ -358,7 +359,8 @@ COMPLETENESS_LIMITS: tuple[tuple[str, str], ...] = (
     ),
     (
         "ai_detection_boundaries",
-        "AI-assisted classification reports 'yes (<detector_id>: <evidence>)' only when a configured declarative detector "
+        "AI-assisted classification reports 'yes (<detector_id>, <confidence> confidence: <evidence>)' only when a "
+        "configured declarative detector "
         "matches observable repository metadata; absence of a match is reported as 'unknown', never 'no' or 'human'.",
     ),
 )

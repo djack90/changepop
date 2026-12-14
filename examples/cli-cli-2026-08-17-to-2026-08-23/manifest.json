@@ -1,0 +1,112 @@
+{
+  "tool_name": "changepop",
+  "tool_version": "0.1.0",
+  "environment": {
+    "python_version": "3.12.10",
+    "python_implementation": "CPython",
+    "pyyaml_version": "6.0.4"
+  },
+  "hash_algorithm": "sha256",
+  "integrity_note": "SHA-256 hashes for output file integrity verification. These evidence files are reproducible: the same command over the same closed window gives the same bytes. Run-dependent files are covered by run_manifest.json instead.",
+  "parameters": {
+    "command": "github",
+    "repository": "cli/cli",
+    "default_branch": "trunk",
+    "from_date": "2026-08-17",
+    "to_date": "2026-08-23",
+    "window_start_utc": "2026-08-17T00:00:00Z",
+    "window_end_utc": "2026-08-23T23:59:59Z",
+    "sample_size": 5,
+    "seed": "SOC2-2026",
+    "policy_source": "none: built-in defaults",
+    "policy_file_sha256": "",
+    "policy": {
+      "default_branch": "",
+      "allowed_users": [],
+      "allowed_teams": [],
+      "emergency_label": "emergency",
+      "ticket_pattern": "([A-Z][A-Z0-9]+-\\d+|#\\d+)",
+      "require_approval_on_latest_commit": false
+    },
+    "rules_source": "default: rules packaged with changepop",
+    "rules": [
+      {
+        "id": "approved_after_merge",
+        "file": "approved_after_merge.yaml",
+        "sha256": "f5534ec9e949887b9002d0fb8f6aecc889732670468196c54befd3302ad2f51b"
+      },
+      {
+        "id": "direct_push",
+        "file": "direct_push.yaml",
+        "sha256": "2112eeee9187476ff9f290992f059338e6e12457449b9c9e46f61e2e068d13fa"
+      },
+      {
+        "id": "no_approval",
+        "file": "no_approval.yaml",
+        "sha256": "45717806576eb8a5e5162d8952f78f39192a3bae6f5e1ea60878eed976e5af53"
+      },
+      {
+        "id": "no_review_ai_assisted",
+        "file": "no_review_ai_assisted.yaml",
+        "sha256": "75209c03ea645e66f3fdd10087a8287c91085ed842eca1f0de8347e44315a4ef"
+      },
+      {
+        "id": "self_approved",
+        "file": "self_approved.yaml",
+        "sha256": "e7353fd53de291df2dda45c42606e9ea0a700d03afd19f8c06eaa7ee11a66b6a"
+      }
+    ],
+    "detectors_source": "default: detectors/ai packaged with changepop",
+    "detectors": [
+      {
+        "id": "agent_trace_record",
+        "file": "agent_trace_record.yaml",
+        "sha256": "d1348caa3311c486f18899aa922eb2ac0c8af8047ff4c305cddad0d3c36655ac"
+      },
+      {
+        "id": "aider_trailer",
+        "file": "aider_trailer.yaml",
+        "sha256": "9590af0e4ca0856b0857908822c5c9fe3c1e92d7c9001e80c26ff7d1738ca276"
+      },
+      {
+        "id": "claude_code_trailer",
+        "file": "claude_code_trailer.yaml",
+        "sha256": "3880aeaf56ea58c018b5bc1eeb9d6391490e9c010cb13a9be47ffccbfbee1482"
+      },
+      {
+        "id": "copilot_bot_author",
+        "file": "copilot_bot_author.yaml",
+        "sha256": "f32a3ae9d42be47ea632a4d7ebd7d3895a23864780bba6cdc3ce4e1c6e4a6da4"
+      },
+      {
+        "id": "copilot_branch_prefix",
+        "file": "copilot_branch_prefix.yaml",
+        "sha256": "ad9a13bc1f074824402c50090e3432d51ecd6db7f967bea2862064c0b0c68fb5"
+      },
+      {
+        "id": "copilot_trailer",
+        "file": "copilot_trailer.yaml",
+        "sha256": "ca4d713992ba7ba18aa93aa6f1a5229a48f533cf9ec52ab2d50823bb3f361c4d"
+      },
+      {
+        "id": "devin_bot_author",
+        "file": "devin_bot_author.yaml",
+        "sha256": "957c708c7dfeea05a56cab858cadc7f9fb7f78a6abba4107ce45b5c668bc3e4f"
+      },
+      {
+        "id": "git_ai_notes",
+        "file": "git_ai_notes.yaml",
+        "sha256": "bb738f1aa39e91bdedc627b20a541c52c10997b05d7570cf9f99d44cdc7984bd"
+      }
+    ]
+  },
+  "files": {
+    "changepop.xlsx": "875750fd86227ad697e7ddd19dae705e4559367479a624ad6c330db25e0cf651",
+    "completeness.csv": "52b017c70555537a9fa666309edc0ab10f7c934ab1ef17d351332eb23051dd20",
+    "completeness.json": "9f2e97638114af1fa842cd7b3afeed2048f8a70d9d0acd49be752fe942159960",
+    "exceptions.csv": "1b7659a84aaa19d391a471babfcea139c9b635a4bd62ae84afb6380028b0c128",
+    "methodology.csv": "2e9f545a995e7feae22a52072cc224d4c25e37fc05a26b7b528da3463d3925e5",
+    "population.csv": "9c1aee278c179e6b86c9b31dbcc9de8ca7b9e1331d0a1229a9e014d5cc84fd99",
+    "sample.csv": "f3385c9cc3aee5f1c1cd193472bb2616a1dd3774799d1c2ef7e18b157941d7ed"
+  }
+}

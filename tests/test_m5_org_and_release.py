@@ -250,7 +250,7 @@ def test_m5_org_scope_collects_across_repos_with_repository_column(
     assert len(pop_rows) == 2
     assert [r["repository"] for r in pop_rows] == ["acme/alpha-api", "acme/beta-web"]
     assert pop_rows[0]["number"] == "10"
-    assert pop_rows[0]["ai_assisted"].startswith("yes (claude_code_trailer:")
+    assert pop_rows[0]["ai_assisted"].startswith("yes (claude_code_trailer, high confidence: ")
     assert pop_rows[0]["exceptions"] == ""
 
     assert pop_rows[1]["number"] == "20"

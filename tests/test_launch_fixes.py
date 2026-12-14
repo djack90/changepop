@@ -599,7 +599,7 @@ def test_n4_ai_assisted_rejects_everything_but_unknown_or_yes_with_evidence(bad:
 
 
 def test_n4_ai_assisted_accepts_valid_values() -> None:
-    for good in ("unknown", "yes (copilot_trailer: commit=abc trailer='x')"):
+    for good in ("unknown", "yes (copilot_trailer, high confidence: commit=abc trailer='x')"):
         PopulationRow(number=1, title="t", url="u", author="a", merged_by="b",
                       merged_at="2026-03-01T00:00:00Z", approvers="", final_check_status="NONE", ai_assisted=good)
 

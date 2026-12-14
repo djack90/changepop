@@ -1,0 +1,95 @@
+{
+  "tool_name": "changepop",
+  "tool_version": "0.1.0",
+  "repository": "cli/cli",
+  "default_branch": "trunk",
+  "window_from": "2026-08-17",
+  "window_to": "2026-08-23",
+  "window_start_utc": "2026-08-17T00:00:00Z",
+  "window_end_utc": "2026-08-23T23:59:59Z",
+  "filters_applied": {
+    "pull_request_state": "closed",
+    "merged": true,
+    "base_branch": "trunk",
+    "default_branch_override": false,
+    "merged_at_gte": "2026-08-17T00:00:00Z",
+    "merged_at_lte": "2026-08-23T23:59:59Z",
+    "reconcile_direct_pushes": true,
+    "direct_push_landed_at_gte": "2026-08-17T00:00:00Z",
+    "direct_push_landed_at_lte": "2026-08-23T23:59:59Z",
+    "approvals_judged_as_of": "merge time; reviews after the window end excluded",
+    "checks_judged_as_of": "window end (2026-08-23T23:59:59Z)",
+    "evaluate_ai_detectors": true,
+    "allowed_approvers_restricted": false,
+    "require_approval_on_latest_commit": false,
+    "emergency_label": "emergency",
+    "ticket_pattern": "([A-Z][A-Z0-9]+-\\d+|#\\d+)"
+  },
+  "counts": {
+    "merged_pr_count": 15,
+    "landings_in_window": 16,
+    "landings_reconciled_to_prs": 15,
+    "direct_push_count": 1,
+    "force_pushes_in_window": 0,
+    "ai_assisted_count": 8,
+    "population_count": 16,
+    "exception_count": 1
+  },
+  "landing_time_source": {
+    "cli/cli": "repository_activity_log"
+  },
+  "repositories_with_changes": [
+    "cli/cli"
+  ],
+  "limits": [
+    {
+      "key": "closed_window_scope",
+      "description": "A pull request is in scope when it was merged into the default branch within the inclusive UTC window. A direct push is in scope when it landed on the default branch within the window (see direct_push_landings)."
+    },
+    {
+      "key": "direct_push_landings",
+      "description": "Direct pushes are found from GitHub's repository activity log for the default branch, which records when each change landed and who made it. One row is written per landing (one push or one merge), not per commit inside it. A landing counts as a pull request merge only when its resulting commit belongs to a pull request merged into the default branch; anything else, including GitHub security-advisory merges from private forks, is a direct push. Where the activity log does not reach back to the window start (landing_time_source = first_parent_commit_date), the tool instead walks the default branch's first-parent history and uses each commit's committer date as its landing time. In that mode a commit created before the window but pushed during it is missed, a commit created in the window but pushed later is included, and several commits pushed together appear as separate rows."
+    },
+    {
+      "key": "force_push_history",
+      "description": "Force pushes to the default branch that appear in the repository activity log are listed as direct-push landings. History rewritten before the activity log begins, and anything only visible in the audit log, is not covered."
+    },
+    {
+      "key": "audit_log_events",
+      "description": "Events visible only in the GitHub organization or enterprise audit log (such as branch-protection admin bypasses or temporary rule disablement) are not covered; the tool never reads the audit log."
+    },
+    {
+      "key": "approvals_as_of_merge",
+      "description": "Approvals are judged as of the merge: a reviewer counts as an approver when their latest approve or request-changes review submitted before the merge is an approval. Approvals submitted after the merge but within the window are reported by the approved_after_merge rule. Reviews submitted after the window end are left out of the population and exceptions and listed in run_log as post-window activity."
+    },
+    {
+      "key": "dismissed_approvals",
+      "description": "Dismissed approvals never count. The reviews API does not say when a review was dismissed, so an approval dismissed after the window end also does not count."
+    },
+    {
+      "key": "checks_as_of_window_end",
+      "description": "The final check status uses check runs started, and commit statuses created, on or before the window end; a check run still in progress at the window end counts as pending. Later re-runs are listed in run_log."
+    },
+    {
+      "key": "current_state_fields",
+      "description": "Pull request titles, descriptions (searched for the ticket column), labels (the emergency column), commit messages of direct pushes, and git notes under refs/notes/ai are read as they are when the tool runs, so edits made after the window can change those values."
+    },
+    {
+      "key": "team_membership",
+      "description": "When policy.yaml lists approver teams, team membership is read when the tool runs, not as it was during the window."
+    },
+    {
+      "key": "api_listing_caps",
+      "description": "GitHub returns at most 250 commits and 3000 changed files per pull request, and at most 250 commits and 300 files per comparison. AI detectors only see what those listings return. GitHub lists check runs from at most the 1000 most recent check suites on a commit, so for a commit that stays the default-branch tip and keeps collecting scheduled runs, in-window runs can eventually drop out of the listing and change final_check_status."
+    },
+    {
+      "key": "organization_scope",
+      "description": "With --org, only repositories the token can see are inspected. The list of repositories inspected is recorded in run_log because it can change after the window; Completeness lists the repositories that contributed rows."
+    },
+    {
+      "key": "ai_detection_boundaries",
+      "description": "AI-assisted classification reports 'yes (<detector_id>, <confidence> confidence: <evidence>)' only when a configured declarative detector matches observable repository metadata; absence of a match is reported as 'unknown', never 'no' or 'human'."
+    }
+  ],
+  "run_dependent_data": "See run_log.json / run_log.csv for the API call log and post-window activity."
+}

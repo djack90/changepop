@@ -1,0 +1,13 @@
+{
+  "tool_name": "changepop",
+  "tool_version": "0.1.0",
+  "hash_algorithm": "sha256",
+  "integrity_note": "SHA-256 hashes for the run log of one particular run. These files depend on when the tool ran and are expected to differ between runs.",
+  "evidence_manifest": {
+    "manifest.json": "608f087117cc0ad8296be0a63e9855479d6701df31eed9c0133f4f80b2a694a3"
+  },
+  "files": {
+    "run_log.csv": "6ef849d54c28e9d0047dd8f1f967b472858940e481745f600cf3c17c141e2d5b",
+    "run_log.json": "d2507eebe322323e5b042b0807d13a5e72986fda6d49d9dc4e2d8cf01b1c9327"
+  }
+}

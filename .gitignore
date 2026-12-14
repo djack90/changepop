@@ -26,6 +26,9 @@ dist/
 # Evidence produced by changepop runs (never commit audit evidence or run logs)
 /out*/
 /evidence*/
+# ...except the published sample package, which is committed on purpose
+!/examples/
+!/examples/**
 /population.csv
 /exceptions.csv
 /completeness.csv

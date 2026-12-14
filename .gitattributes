@@ -3,3 +3,8 @@
 * text=auto eol=lf
 *.xlsx binary
 *.whl binary
+*.png binary
+
+# The sample package is checked by `changepop verify` against manifest.json, so its bytes
+# must never be converted on commit or checkout.
+examples/** -text

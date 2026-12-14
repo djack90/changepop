@@ -41,8 +41,8 @@ class DetectorMatch:
     confidence: str
 
     def format_entry(self) -> str:
-        """Format as '<detector_id>: <evidence>'."""
-        return f"{self.detector_id}: {self.evidence}"
+        """Format as '<detector_id>, <confidence> confidence: <evidence>'."""
+        return f"{self.detector_id}, {self.confidence} confidence: {self.evidence}"
 
 
 @dataclass
@@ -302,7 +302,7 @@ def evaluate_ai_detectors(
     Returns:
       (ai_assisted_flag, ai_evidence, ai_assisted_column)
       - ai_assisted_flag is strictly 'yes' or 'unknown' (never 'no' or 'human').
-      - ai_evidence is semicolon-separated '<detector_id>: <evidence>' or ''.
+      - ai_evidence is semicolon-separated '<detector_id>, <confidence> confidence: <evidence>' or ''.
       - ai_assisted_column is 'yes (<ai_evidence>)' when matched, else 'unknown'.
     """
     matches: list[DetectorMatch] = []

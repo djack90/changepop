@@ -229,8 +229,9 @@ def build_methodology_rows(
                 f"Policy configuration: {policy_desc}. "
                 f"Exception rules evaluated ({len(rule_ids)}): {', '.join(rule_ids) or 'none'}. "
                 f"AI detectors evaluated ({len(detector_ids)}): {', '.join(detector_ids) or 'none'}. "
-                "The ai_assisted column reports 'yes (<detector_id>: <evidence>)' when observable evidence matches, or "
-                "'unknown' when no signal is present (never 'no' or 'human')."
+                "The ai_assisted column reports 'yes (<detector_id>, <confidence> confidence: <evidence>)' when "
+                "observable evidence matches, with one entry per matching detector, or 'unknown' when no signal is "
+                "present (never 'no' or 'human'). The SHA-256 of each detector file used is in manifest.json."
             ),
         ),
         MethodologyRow(

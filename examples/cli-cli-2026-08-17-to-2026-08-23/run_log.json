@@ -1,0 +1,1392 @@
+{
+  "notice": "This run log describes one particular run of changepop. It depends on the date and time the tool ran (for example how far it paged back from the present, and activity that happened after the audit window), so it is expected to differ between runs. It is not part of the reproducible evidence covered by manifest.json; its own SHA-256 hashes are in run_manifest.json.",
+  "repository": "cli/cli",
+  "run_started_utc": "2026-12-14T08:54:00Z",
+  "run_finished_utc": "2026-12-14T08:54:58Z",
+  "counts": {
+    "closed_prs_inspected": 500,
+    "filtered_not_merged": 191,
+    "filtered_wrong_base": 0,
+    "filtered_before_window": 65,
+    "filtered_after_window": 229,
+    "activity_events_fetched": 257,
+    "landings_after_window": 240,
+    "branch_commits_listed": 0,
+    "post_window_approvals": 0,
+    "post_window_check_runs": 0,
+    "post_window_statuses": 0
+  },
+  "repositories_inspected": [
+    "cli/cli"
+  ],
+  "post_window_activity": [],
+  "api_calls": [
+    {
+      "sequence": 1,
+      "timestamp_utc": "2026-12-14T08:54:00Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli",
+      "params": {},
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch repository metadata and default branch"
+    },
+    {
+      "sequence": 2,
+      "timestamp_utc": "2026-12-14T08:54:00Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/git/ref/notes/ai",
+      "params": {},
+      "status_code": 404,
+      "items_returned": 0,
+      "purpose": "Check git notes reference 'refs/notes/ai'"
+    },
+    {
+      "sequence": 3,
+      "timestamp_utc": "2026-12-14T08:54:01Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls",
+      "params": {
+        "state": "closed",
+        "base": "trunk",
+        "sort": "updated",
+        "direction": "desc",
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 100,
+      "purpose": "List closed PRs targeting 'trunk' (page 1)"
+    },
+    {
+      "sequence": 4,
+      "timestamp_utc": "2026-12-14T08:54:02Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls",
+      "params": {
+        "state": "closed",
+        "base": "trunk",
+        "sort": "updated",
+        "direction": "desc",
+        "per_page": "100",
+        "page": "2"
+      },
+      "status_code": 200,
+      "items_returned": 100,
+      "purpose": "List closed PRs targeting 'trunk' (page 2)"
+    },
+    {
+      "sequence": 5,
+      "timestamp_utc": "2026-12-14T08:54:04Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls",
+      "params": {
+        "state": "closed",
+        "base": "trunk",
+        "sort": "updated",
+        "direction": "desc",
+        "per_page": "100",
+        "page": "3"
+      },
+      "status_code": 200,
+      "items_returned": 100,
+      "purpose": "List closed PRs targeting 'trunk' (page 3)"
+    },
+    {
+      "sequence": 6,
+      "timestamp_utc": "2026-12-14T08:54:05Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls",
+      "params": {
+        "state": "closed",
+        "base": "trunk",
+        "sort": "updated",
+        "direction": "desc",
+        "per_page": "100",
+        "page": "4"
+      },
+      "status_code": 200,
+      "items_returned": 100,
+      "purpose": "List closed PRs targeting 'trunk' (page 4)"
+    },
+    {
+      "sequence": 7,
+      "timestamp_utc": "2026-12-14T08:54:07Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls",
+      "params": {
+        "state": "closed",
+        "base": "trunk",
+        "sort": "updated",
+        "direction": "desc",
+        "per_page": "100",
+        "page": "5"
+      },
+      "status_code": 200,
+      "items_returned": 100,
+      "purpose": "List closed PRs targeting 'trunk' (page 5)"
+    },
+    {
+      "sequence": 8,
+      "timestamp_utc": "2026-12-14T08:54:08Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/13271",
+      "params": {},
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch PR #13271 detail (merged_by)"
+    },
+    {
+      "sequence": 9,
+      "timestamp_utc": "2026-12-14T08:54:08Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/13271/commits",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch commits for PR #13271 (page 1)"
+    },
+    {
+      "sequence": 10,
+      "timestamp_utc": "2026-12-14T08:54:09Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/13271/files",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 3,
+      "purpose": "Fetch changed files for PR #13271 (page 1)"
+    },
+    {
+      "sequence": 11,
+      "timestamp_utc": "2026-12-14T08:54:09Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/13271/reviews",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 6,
+      "purpose": "Fetch reviews for PR #13271 (page 1)"
+    },
+    {
+      "sequence": 12,
+      "timestamp_utc": "2026-12-14T08:54:10Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/c0f9cf88e1abc4f84d824572334254c8cb5c43c2/check-runs",
+      "params": {
+        "filter": "all",
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 11,
+      "purpose": "Fetch all check-runs for commit c0f9cf88e1ab (page 1)"
+    },
+    {
+      "sequence": 13,
+      "timestamp_utc": "2026-12-14T08:54:10Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/c0f9cf88e1abc4f84d824572334254c8cb5c43c2/statuses",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 0,
+      "purpose": "Fetch commit status history for c0f9cf88e1ab (page 1)"
+    },
+    {
+      "sequence": 14,
+      "timestamp_utc": "2026-12-14T08:54:11Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14193",
+      "params": {},
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch PR #14193 detail (merged_by)"
+    },
+    {
+      "sequence": 15,
+      "timestamp_utc": "2026-12-14T08:54:11Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14193/commits",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch commits for PR #14193 (page 1)"
+    },
+    {
+      "sequence": 16,
+      "timestamp_utc": "2026-12-14T08:54:11Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14193/files",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 2,
+      "purpose": "Fetch changed files for PR #14193 (page 1)"
+    },
+    {
+      "sequence": 17,
+      "timestamp_utc": "2026-12-14T08:54:12Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14193/reviews",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 2,
+      "purpose": "Fetch reviews for PR #14193 (page 1)"
+    },
+    {
+      "sequence": 18,
+      "timestamp_utc": "2026-12-14T08:54:12Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/e88606e531b7cafa6dc8584d03c59dadf44f110b/check-runs",
+      "params": {
+        "filter": "all",
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 17,
+      "purpose": "Fetch all check-runs for commit e88606e531b7 (page 1)"
+    },
+    {
+      "sequence": 19,
+      "timestamp_utc": "2026-12-14T08:54:13Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/e88606e531b7cafa6dc8584d03c59dadf44f110b/statuses",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 0,
+      "purpose": "Fetch commit status history for e88606e531b7 (page 1)"
+    },
+    {
+      "sequence": 20,
+      "timestamp_utc": "2026-12-14T08:54:13Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14202",
+      "params": {},
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch PR #14202 detail (merged_by)"
+    },
+    {
+      "sequence": 21,
+      "timestamp_utc": "2026-12-14T08:54:14Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14202/commits",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch commits for PR #14202 (page 1)"
+    },
+    {
+      "sequence": 22,
+      "timestamp_utc": "2026-12-14T08:54:14Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14202/files",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch changed files for PR #14202 (page 1)"
+    },
+    {
+      "sequence": 23,
+      "timestamp_utc": "2026-12-14T08:54:15Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14202/reviews",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 2,
+      "purpose": "Fetch reviews for PR #14202 (page 1)"
+    },
+    {
+      "sequence": 24,
+      "timestamp_utc": "2026-12-14T08:54:15Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/167f684e9b6fc2ca6ccb697aa0706adde123cc98/check-runs",
+      "params": {
+        "filter": "all",
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 17,
+      "purpose": "Fetch all check-runs for commit 167f684e9b6f (page 1)"
+    },
+    {
+      "sequence": 25,
+      "timestamp_utc": "2026-12-14T08:54:16Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/167f684e9b6fc2ca6ccb697aa0706adde123cc98/statuses",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 0,
+      "purpose": "Fetch commit status history for 167f684e9b6f (page 1)"
+    },
+    {
+      "sequence": 26,
+      "timestamp_utc": "2026-12-14T08:54:16Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14203",
+      "params": {},
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch PR #14203 detail (merged_by)"
+    },
+    {
+      "sequence": 27,
+      "timestamp_utc": "2026-12-14T08:54:17Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14203/commits",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch commits for PR #14203 (page 1)"
+    },
+    {
+      "sequence": 28,
+      "timestamp_utc": "2026-12-14T08:54:17Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14203/files",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch changed files for PR #14203 (page 1)"
+    },
+    {
+      "sequence": 29,
+      "timestamp_utc": "2026-12-14T08:54:18Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14203/reviews",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 2,
+      "purpose": "Fetch reviews for PR #14203 (page 1)"
+    },
+    {
+      "sequence": 30,
+      "timestamp_utc": "2026-12-14T08:54:18Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/2a28fcda1e906bcbfda86a23c77f593227ecf224/check-runs",
+      "params": {
+        "filter": "all",
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 31,
+      "purpose": "Fetch all check-runs for commit 2a28fcda1e90 (page 1)"
+    },
+    {
+      "sequence": 31,
+      "timestamp_utc": "2026-12-14T08:54:19Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/2a28fcda1e906bcbfda86a23c77f593227ecf224/statuses",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 0,
+      "purpose": "Fetch commit status history for 2a28fcda1e90 (page 1)"
+    },
+    {
+      "sequence": 32,
+      "timestamp_utc": "2026-12-14T08:54:19Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14205",
+      "params": {},
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch PR #14205 detail (merged_by)"
+    },
+    {
+      "sequence": 33,
+      "timestamp_utc": "2026-12-14T08:54:20Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14205/commits",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch commits for PR #14205 (page 1)"
+    },
+    {
+      "sequence": 34,
+      "timestamp_utc": "2026-12-14T08:54:20Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14205/files",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch changed files for PR #14205 (page 1)"
+    },
+    {
+      "sequence": 35,
+      "timestamp_utc": "2026-12-14T08:54:21Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14205/reviews",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 3,
+      "purpose": "Fetch reviews for PR #14205 (page 1)"
+    },
+    {
+      "sequence": 36,
+      "timestamp_utc": "2026-12-14T08:54:21Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/302208e567ccd4e7d7457f006a86842d5a9d4a74/check-runs",
+      "params": {
+        "filter": "all",
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 19,
+      "purpose": "Fetch all check-runs for commit 302208e567cc (page 1)"
+    },
+    {
+      "sequence": 37,
+      "timestamp_utc": "2026-12-14T08:54:22Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/302208e567ccd4e7d7457f006a86842d5a9d4a74/statuses",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 0,
+      "purpose": "Fetch commit status history for 302208e567cc (page 1)"
+    },
+    {
+      "sequence": 38,
+      "timestamp_utc": "2026-12-14T08:54:22Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14204",
+      "params": {},
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch PR #14204 detail (merged_by)"
+    },
+    {
+      "sequence": 39,
+      "timestamp_utc": "2026-12-14T08:54:23Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14204/commits",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch commits for PR #14204 (page 1)"
+    },
+    {
+      "sequence": 40,
+      "timestamp_utc": "2026-12-14T08:54:23Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14204/files",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 2,
+      "purpose": "Fetch changed files for PR #14204 (page 1)"
+    },
+    {
+      "sequence": 41,
+      "timestamp_utc": "2026-12-14T08:54:24Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14204/reviews",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch reviews for PR #14204 (page 1)"
+    },
+    {
+      "sequence": 42,
+      "timestamp_utc": "2026-12-14T08:54:24Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/43129994b6860fd7c4db587023e0bcc6aeed9404/check-runs",
+      "params": {
+        "filter": "all",
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 42,
+      "purpose": "Fetch all check-runs for commit 43129994b686 (page 1)"
+    },
+    {
+      "sequence": 43,
+      "timestamp_utc": "2026-12-14T08:54:25Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/43129994b6860fd7c4db587023e0bcc6aeed9404/statuses",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 0,
+      "purpose": "Fetch commit status history for 43129994b686 (page 1)"
+    },
+    {
+      "sequence": 44,
+      "timestamp_utc": "2026-12-14T08:54:25Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14169",
+      "params": {},
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch PR #14169 detail (merged_by)"
+    },
+    {
+      "sequence": 45,
+      "timestamp_utc": "2026-12-14T08:54:26Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14169/commits",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch commits for PR #14169 (page 1)"
+    },
+    {
+      "sequence": 46,
+      "timestamp_utc": "2026-12-14T08:54:26Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14169/files",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 2,
+      "purpose": "Fetch changed files for PR #14169 (page 1)"
+    },
+    {
+      "sequence": 47,
+      "timestamp_utc": "2026-12-14T08:54:27Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14169/reviews",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch reviews for PR #14169 (page 1)"
+    },
+    {
+      "sequence": 48,
+      "timestamp_utc": "2026-12-14T08:54:27Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/9e6de9d5ccc66a34a0bffb92244ac3ca9ce31a3f/check-runs",
+      "params": {
+        "filter": "all",
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 16,
+      "purpose": "Fetch all check-runs for commit 9e6de9d5ccc6 (page 1)"
+    },
+    {
+      "sequence": 49,
+      "timestamp_utc": "2026-12-14T08:54:28Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/9e6de9d5ccc66a34a0bffb92244ac3ca9ce31a3f/statuses",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 0,
+      "purpose": "Fetch commit status history for 9e6de9d5ccc6 (page 1)"
+    },
+    {
+      "sequence": 50,
+      "timestamp_utc": "2026-12-14T08:54:28Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14207",
+      "params": {},
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch PR #14207 detail (merged_by)"
+    },
+    {
+      "sequence": 51,
+      "timestamp_utc": "2026-12-14T08:54:29Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14207/commits",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch commits for PR #14207 (page 1)"
+    },
+    {
+      "sequence": 52,
+      "timestamp_utc": "2026-12-14T08:54:29Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14207/files",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch changed files for PR #14207 (page 1)"
+    },
+    {
+      "sequence": 53,
+      "timestamp_utc": "2026-12-14T08:54:29Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14207/reviews",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 2,
+      "purpose": "Fetch reviews for PR #14207 (page 1)"
+    },
+    {
+      "sequence": 54,
+      "timestamp_utc": "2026-12-14T08:54:30Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/5c44f6ca008f0f03aa88d086243eecf1c6b62f77/check-runs",
+      "params": {
+        "filter": "all",
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 17,
+      "purpose": "Fetch all check-runs for commit 5c44f6ca008f (page 1)"
+    },
+    {
+      "sequence": 55,
+      "timestamp_utc": "2026-12-14T08:54:31Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/5c44f6ca008f0f03aa88d086243eecf1c6b62f77/statuses",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 0,
+      "purpose": "Fetch commit status history for 5c44f6ca008f (page 1)"
+    },
+    {
+      "sequence": 56,
+      "timestamp_utc": "2026-12-14T08:54:31Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14164",
+      "params": {},
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch PR #14164 detail (merged_by)"
+    },
+    {
+      "sequence": 57,
+      "timestamp_utc": "2026-12-14T08:54:31Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14164/commits",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch commits for PR #14164 (page 1)"
+    },
+    {
+      "sequence": 58,
+      "timestamp_utc": "2026-12-14T08:54:32Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14164/files",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 2,
+      "purpose": "Fetch changed files for PR #14164 (page 1)"
+    },
+    {
+      "sequence": 59,
+      "timestamp_utc": "2026-12-14T08:54:32Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14164/reviews",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch reviews for PR #14164 (page 1)"
+    },
+    {
+      "sequence": 60,
+      "timestamp_utc": "2026-12-14T08:54:33Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/0d8b314e6f619244970956a1069a7ad0622f0113/check-runs",
+      "params": {
+        "filter": "all",
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 18,
+      "purpose": "Fetch all check-runs for commit 0d8b314e6f61 (page 1)"
+    },
+    {
+      "sequence": 61,
+      "timestamp_utc": "2026-12-14T08:54:33Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/0d8b314e6f619244970956a1069a7ad0622f0113/statuses",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 0,
+      "purpose": "Fetch commit status history for 0d8b314e6f61 (page 1)"
+    },
+    {
+      "sequence": 62,
+      "timestamp_utc": "2026-12-14T08:54:34Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14166",
+      "params": {},
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch PR #14166 detail (merged_by)"
+    },
+    {
+      "sequence": 63,
+      "timestamp_utc": "2026-12-14T08:54:34Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14166/commits",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch commits for PR #14166 (page 1)"
+    },
+    {
+      "sequence": 64,
+      "timestamp_utc": "2026-12-14T08:54:35Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14166/files",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 2,
+      "purpose": "Fetch changed files for PR #14166 (page 1)"
+    },
+    {
+      "sequence": 65,
+      "timestamp_utc": "2026-12-14T08:54:35Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14166/reviews",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch reviews for PR #14166 (page 1)"
+    },
+    {
+      "sequence": 66,
+      "timestamp_utc": "2026-12-14T08:54:36Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/d9b2a13f702bde2b560f747e4af53abdbb0666bf/check-runs",
+      "params": {
+        "filter": "all",
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 42,
+      "purpose": "Fetch all check-runs for commit d9b2a13f702b (page 1)"
+    },
+    {
+      "sequence": 67,
+      "timestamp_utc": "2026-12-14T08:54:36Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/d9b2a13f702bde2b560f747e4af53abdbb0666bf/statuses",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 0,
+      "purpose": "Fetch commit status history for d9b2a13f702b (page 1)"
+    },
+    {
+      "sequence": 68,
+      "timestamp_utc": "2026-12-14T08:54:37Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14210",
+      "params": {},
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch PR #14210 detail (merged_by)"
+    },
+    {
+      "sequence": 69,
+      "timestamp_utc": "2026-12-14T08:54:37Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14210/commits",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch commits for PR #14210 (page 1)"
+    },
+    {
+      "sequence": 70,
+      "timestamp_utc": "2026-12-14T08:54:38Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14210/files",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 6,
+      "purpose": "Fetch changed files for PR #14210 (page 1)"
+    },
+    {
+      "sequence": 71,
+      "timestamp_utc": "2026-12-14T08:54:38Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14210/reviews",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 2,
+      "purpose": "Fetch reviews for PR #14210 (page 1)"
+    },
+    {
+      "sequence": 72,
+      "timestamp_utc": "2026-12-14T08:54:39Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/af2ba946101ca83168cd8535a7343d78d5412a92/check-runs",
+      "params": {
+        "filter": "all",
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 18,
+      "purpose": "Fetch all check-runs for commit af2ba946101c (page 1)"
+    },
+    {
+      "sequence": 73,
+      "timestamp_utc": "2026-12-14T08:54:39Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/af2ba946101ca83168cd8535a7343d78d5412a92/statuses",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 0,
+      "purpose": "Fetch commit status history for af2ba946101c (page 1)"
+    },
+    {
+      "sequence": 74,
+      "timestamp_utc": "2026-12-14T08:54:39Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14191",
+      "params": {},
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch PR #14191 detail (merged_by)"
+    },
+    {
+      "sequence": 75,
+      "timestamp_utc": "2026-12-14T08:54:40Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14191/commits",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 3,
+      "purpose": "Fetch commits for PR #14191 (page 1)"
+    },
+    {
+      "sequence": 76,
+      "timestamp_utc": "2026-12-14T08:54:40Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14191/files",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 3,
+      "purpose": "Fetch changed files for PR #14191 (page 1)"
+    },
+    {
+      "sequence": 77,
+      "timestamp_utc": "2026-12-14T08:54:41Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14191/reviews",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 4,
+      "purpose": "Fetch reviews for PR #14191 (page 1)"
+    },
+    {
+      "sequence": 78,
+      "timestamp_utc": "2026-12-14T08:54:41Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/01823c0ab110d3201a127baf8cf0f71e18ce727a/check-runs",
+      "params": {
+        "filter": "all",
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 11,
+      "purpose": "Fetch all check-runs for commit 01823c0ab110 (page 1)"
+    },
+    {
+      "sequence": 79,
+      "timestamp_utc": "2026-12-14T08:54:42Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/01823c0ab110d3201a127baf8cf0f71e18ce727a/statuses",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 0,
+      "purpose": "Fetch commit status history for 01823c0ab110 (page 1)"
+    },
+    {
+      "sequence": 80,
+      "timestamp_utc": "2026-12-14T08:54:42Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14007",
+      "params": {},
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch PR #14007 detail (merged_by)"
+    },
+    {
+      "sequence": 81,
+      "timestamp_utc": "2026-12-14T08:54:42Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14007/commits",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 12,
+      "purpose": "Fetch commits for PR #14007 (page 1)"
+    },
+    {
+      "sequence": 82,
+      "timestamp_utc": "2026-12-14T08:54:43Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14007/files",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 5,
+      "purpose": "Fetch changed files for PR #14007 (page 1)"
+    },
+    {
+      "sequence": 83,
+      "timestamp_utc": "2026-12-14T08:54:43Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14007/reviews",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 10,
+      "purpose": "Fetch reviews for PR #14007 (page 1)"
+    },
+    {
+      "sequence": 84,
+      "timestamp_utc": "2026-12-14T08:54:44Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/1ad7a1db7a24cc6c415e0f2f4b4e040dfc6ba149/check-runs",
+      "params": {
+        "filter": "all",
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 11,
+      "purpose": "Fetch all check-runs for commit 1ad7a1db7a24 (page 1)"
+    },
+    {
+      "sequence": 85,
+      "timestamp_utc": "2026-12-14T08:54:45Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/1ad7a1db7a24cc6c415e0f2f4b4e040dfc6ba149/statuses",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 0,
+      "purpose": "Fetch commit status history for 1ad7a1db7a24 (page 1)"
+    },
+    {
+      "sequence": 86,
+      "timestamp_utc": "2026-12-14T08:54:45Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14136",
+      "params": {},
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch PR #14136 detail (merged_by)"
+    },
+    {
+      "sequence": 87,
+      "timestamp_utc": "2026-12-14T08:54:45Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14136/commits",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 6,
+      "purpose": "Fetch commits for PR #14136 (page 1)"
+    },
+    {
+      "sequence": 88,
+      "timestamp_utc": "2026-12-14T08:54:46Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14136/files",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 8,
+      "purpose": "Fetch changed files for PR #14136 (page 1)"
+    },
+    {
+      "sequence": 89,
+      "timestamp_utc": "2026-12-14T08:54:46Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14136/reviews",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 5,
+      "purpose": "Fetch reviews for PR #14136 (page 1)"
+    },
+    {
+      "sequence": 90,
+      "timestamp_utc": "2026-12-14T08:54:47Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/f5dce1a8bed7cf8e10b04cfb4a1ac7067fcf166a/check-runs",
+      "params": {
+        "filter": "all",
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 11,
+      "purpose": "Fetch all check-runs for commit f5dce1a8bed7 (page 1)"
+    },
+    {
+      "sequence": 91,
+      "timestamp_utc": "2026-12-14T08:54:47Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/f5dce1a8bed7cf8e10b04cfb4a1ac7067fcf166a/statuses",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 0,
+      "purpose": "Fetch commit status history for f5dce1a8bed7 (page 1)"
+    },
+    {
+      "sequence": 92,
+      "timestamp_utc": "2026-12-14T08:54:48Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14222",
+      "params": {},
+      "status_code": 200,
+      "items_returned": 1,
+      "purpose": "Fetch PR #14222 detail (merged_by)"
+    },
+    {
+      "sequence": 93,
+      "timestamp_utc": "2026-12-14T08:54:48Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14222/commits",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 3,
+      "purpose": "Fetch commits for PR #14222 (page 1)"
+    },
+    {
+      "sequence": 94,
+      "timestamp_utc": "2026-12-14T08:54:49Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14222/files",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 2,
+      "purpose": "Fetch changed files for PR #14222 (page 1)"
+    },
+    {
+      "sequence": 95,
+      "timestamp_utc": "2026-12-14T08:54:49Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/pulls/14222/reviews",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 2,
+      "purpose": "Fetch reviews for PR #14222 (page 1)"
+    },
+    {
+      "sequence": 96,
+      "timestamp_utc": "2026-12-14T08:54:50Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/e4efbc42ccfb1f50c2b97e7b864eb5fc5bcc97f0/check-runs",
+      "params": {
+        "filter": "all",
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 19,
+      "purpose": "Fetch all check-runs for commit e4efbc42ccfb (page 1)"
+    },
+    {
+      "sequence": 97,
+      "timestamp_utc": "2026-12-14T08:54:50Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/e4efbc42ccfb1f50c2b97e7b864eb5fc5bcc97f0/statuses",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 0,
+      "purpose": "Fetch commit status history for e4efbc42ccfb (page 1)"
+    },
+    {
+      "sequence": 98,
+      "timestamp_utc": "2026-12-14T08:54:51Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/activity",
+      "params": {
+        "ref": "refs/heads/trunk",
+        "direction": "desc",
+        "per_page": "100"
+      },
+      "status_code": 200,
+      "items_returned": 100,
+      "purpose": "List repository activity on 'trunk' (page 1)"
+    },
+    {
+      "sequence": 99,
+      "timestamp_utc": "2026-12-14T08:54:51Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/activity",
+      "params": {
+        "ref": "refs/heads/trunk",
+        "direction": "desc",
+        "per_page": "100",
+        "after": "Y3Vyc29yOnYyOpK7MjAyNi0xMC0yMVQxMToxODozNC4wMDAwMDBazwAAAAsAWZPa"
+      },
+      "status_code": 200,
+      "items_returned": 100,
+      "purpose": "List repository activity on 'trunk' (page 2)"
+    },
+    {
+      "sequence": 100,
+      "timestamp_utc": "2026-12-14T08:54:51Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/activity",
+      "params": {
+        "ref": "refs/heads/trunk",
+        "direction": "desc",
+        "per_page": "100",
+        "after": "Y3Vyc29yOnYyOpK7MjAyNi0wOS0wNVQxMzo0NDozNy4wMDAwMDBazwAAAAnvtMod"
+      },
+      "status_code": 200,
+      "items_returned": 100,
+      "purpose": "List repository activity on 'trunk' (page 3)"
+    },
+    {
+      "sequence": 101,
+      "timestamp_utc": "2026-12-14T08:54:52Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/a255baf71d13fe5947a4eb7ad521ffd412d64cee/pulls",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 0,
+      "purpose": "Check associated PRs for commit a255baf71d13"
+    },
+    {
+      "sequence": 102,
+      "timestamp_utc": "2026-12-14T08:54:52Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/compare/fadd4efb7daddd8afd8a5517a0cb5f5f39af6ada...a255baf71d13fe5947a4eb7ad521ffd412d64cee",
+      "params": {},
+      "status_code": 200,
+      "items_returned": 3,
+      "purpose": "Compare fadd4efb7dad...a255baf71d13 for a default-branch landing"
+    },
+    {
+      "sequence": 103,
+      "timestamp_utc": "2026-12-14T08:54:53Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/a255baf71d13fe5947a4eb7ad521ffd412d64cee/check-runs",
+      "params": {
+        "filter": "all",
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 100,
+      "purpose": "Fetch all check-runs for commit a255baf71d13 (page 1)"
+    },
+    {
+      "sequence": 104,
+      "timestamp_utc": "2026-12-14T08:54:54Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/a255baf71d13fe5947a4eb7ad521ffd412d64cee/check-runs",
+      "params": {
+        "filter": "all",
+        "per_page": "100",
+        "page": "2"
+      },
+      "status_code": 200,
+      "items_returned": 100,
+      "purpose": "Fetch all check-runs for commit a255baf71d13 (page 2)"
+    },
+    {
+      "sequence": 105,
+      "timestamp_utc": "2026-12-14T08:54:57Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/a255baf71d13fe5947a4eb7ad521ffd412d64cee/check-runs",
+      "params": {
+        "filter": "all",
+        "per_page": "100",
+        "page": "3"
+      },
+      "status_code": 200,
+      "items_returned": 70,
+      "purpose": "Fetch all check-runs for commit a255baf71d13 (page 3)"
+    },
+    {
+      "sequence": 106,
+      "timestamp_utc": "2026-12-14T08:54:58Z",
+      "method": "GET",
+      "url": "https://api.github.com/repos/cli/cli/commits/a255baf71d13fe5947a4eb7ad521ffd412d64cee/statuses",
+      "params": {
+        "per_page": "100",
+        "page": "1"
+      },
+      "status_code": 200,
+      "items_returned": 0,
+      "purpose": "Fetch commit status history for a255baf71d13 (page 1)"
+    }
+  ]
+}

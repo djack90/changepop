@@ -2,7 +2,23 @@
 
 Produce a complete, reproducible change-management population from GitHub for **SOC 2 Type II (`CC8.1`)** and **ISO 27001 (`A.8.32`)** audits in a single local command.
 
-`changepop` queries the GitHub REST API (strictly read-only `GET` requests to `https://api.github.com`), collects every pull request merged into a repository's default branch and every change that landed on it without a pull request in the audit window, flags control exceptions using declarative YAML rules, and identifies AI-assisted changes (`yes (<detector_id>: <evidence>)` or `unknown`) with verifiable evidence.
+[![Population sheet of the sample workbook: AI-assisted rows name the detector, its confidence and the matched commit trailer, and a direct push to the default branch is flagged as an exception](https://github.com/djack90/changepop/raw/main/docs/sample-population.png)](https://github.com/djack90/changepop/raw/main/examples/cli-cli-2026-08-17-to-2026-08-23/changepop.xlsx)
+
+*The Population sheet of the [sample workbook](https://github.com/djack90/changepop/raw/main/examples/cli-cli-2026-08-17-to-2026-08-23/changepop.xlsx) for `cli/cli`, opened in Excel. Some rows and columns are hidden here to fit the page; the workbook has all of them.*
+
+`changepop` queries the GitHub REST API (strictly read-only `GET` requests to `https://api.github.com`), collects every pull request merged into a repository's default branch and every change that landed on it without a pull request in the audit window, flags control exceptions using declarative YAML rules, and identifies AI-assisted changes (`yes (<detector_id>, <confidence> confidence: <evidence>)` or `unknown`) with verifiable evidence.
+
+## Sample Output
+
+[`examples/cli-cli-2026-08-17-to-2026-08-23`](https://github.com/djack90/changepop/tree/main/examples/cli-cli-2026-08-17-to-2026-08-23) is the complete package from a real run on `cli/cli` for one week: 16 changes (15 pull requests and 1 direct push), 8 of them AI-assisted, and 1 exception. [Download `changepop.xlsx`](https://github.com/djack90/changepop/raw/main/examples/cli-cli-2026-08-17-to-2026-08-23/changepop.xlsx) and open it in Excel; nothing needs to be installed. The folder also holds the CSVs, `manifest.json` and the run log. It was produced by this command:
+
+```bash
+changepop github --repo cli/cli --from 2026-08-17 --to 2026-08-23 --sample-size 5 --seed SOC2-2026 -o examples/cli-cli-2026-08-17-to-2026-08-23
+```
+
+Open-source projects don't follow SOC 2 change control, so the exceptions show what the tool flags, not a judgment of the `cli/cli` project. The one exception here is a GitHub security-advisory merge ("Merge commit from fork"), which lands on the default branch without a pull request.
+
+`changepop verify examples/cli-cli-2026-08-17-to-2026-08-23` checks every file against the SHA-256 recorded in `manifest.json`.
 
 ---
 
@@ -37,14 +53,15 @@ Fine-grained token, read-only, scoped to the repositories (or organization) you 
 
 | Permission | Level | Used for |
 | :--- | :--- | :--- |
-| Repository: Metadata | Read | Repository details and organization repository list |
+| Repository: Metadata | Read | Repository details; the organization's repository list with `--org` |
 | Repository: Contents | Read | Default-branch activity log, commits, comparisons, git notes |
-| Repository: Pull requests | Read | Pull requests, their commits, files and reviews |
-| Repository: Checks | Read | Check runs |
+| Repository: Pull requests | Read | Pull requests, their commits, files and reviews; pull requests linked to a commit |
 | Repository: Commit statuses | Read | Commit statuses |
 | Organization: Members | Read | Only when `policy.yaml` lists approver teams |
 
 For public repositories a token is still needed for the rate limit, but it needs no extra permissions.
+
+**Check runs on private repositories.** GitHub does not let fine-grained personal access tokens read check runs at all: [List check runs for a Git reference](https://docs.github.com/en/rest/checks/runs#list-check-runs-for-a-git-reference) accepts only GitHub App tokens, which have a "Checks" permission. On public repositories any token can read check runs. On a private repository a fine-grained token cannot, and changepop stops with an error when it tries. There, use a token that can read check runs, such as a GitHub App installation token with Checks: Read.
 
 ```bash
 gh auth login
@@ -52,32 +69,33 @@ gh auth login
 
 ### 3. Run Against a Public Repository (`cli/cli`)
 
-Collect every change to `trunk` in [`cli/cli`](https://github.com/cli/cli) for the window `2026-03-01` through `2026-03-07`:
+Collect every change to `trunk` in [`cli/cli`](https://github.com/cli/cli) for the window `2026-08-17` through `2026-08-23`. This is the run that produced the [sample package](https://github.com/djack90/changepop/tree/main/examples/cli-cli-2026-08-17-to-2026-08-23):
 
 ```bash
-changepop github --repo cli/cli --from 2026-03-01 --to 2026-03-07 -o ./evidence_cli
+changepop github --repo cli/cli --from 2026-08-17 --to 2026-08-23 --sample-size 5 --seed SOC2-2026 -o examples/cli-cli-2026-08-17-to-2026-08-23
 ```
 
 Output:
 
 ```text
-Collected 33 change(s) (33 merged PRs, 0 direct pushes, 11 AI-assisted) for cli/cli (base=trunk, window=2026-03-01..2026-03-07).
-Exceptions flagged: 0 (evidence_cli/exceptions.csv)
-Population CSV: evidence_cli/population.csv
-Completeness CSV & JSON: evidence_cli/completeness.csv, evidence_cli/completeness.json
-Methodology CSV: evidence_cli/methodology.csv
-Auditor XLSX workbook: evidence_cli/changepop.xlsx
-Integrity manifest (SHA-256): evidence_cli/manifest.json
-Run log, differs between runs (216 API calls, 0 post-window item(s)): evidence_cli/run_log.json, evidence_cli/run_log.csv (hashes in evidence_cli/run_manifest.json)
+Collected 16 change(s) (15 merged PRs, 1 direct pushes, 8 AI-assisted) for cli/cli (base=trunk, window=2026-08-17..2026-08-23).
+Exceptions flagged: 1 (examples/cli-cli-2026-08-17-to-2026-08-23/exceptions.csv)
+Population CSV: examples/cli-cli-2026-08-17-to-2026-08-23/population.csv
+Completeness CSV & JSON: examples/cli-cli-2026-08-17-to-2026-08-23/completeness.csv, examples/cli-cli-2026-08-17-to-2026-08-23/completeness.json
+Sample CSV (5 item(s), seed='SOC2-2026'): examples/cli-cli-2026-08-17-to-2026-08-23/sample.csv
+Methodology CSV: examples/cli-cli-2026-08-17-to-2026-08-23/methodology.csv
+Auditor XLSX workbook: examples/cli-cli-2026-08-17-to-2026-08-23/changepop.xlsx
+Integrity manifest (SHA-256): examples/cli-cli-2026-08-17-to-2026-08-23/manifest.json
+Run log, differs between runs (106 API calls, 0 post-window item(s)): examples/cli-cli-2026-08-17-to-2026-08-23/run_log.json, examples/cli-cli-2026-08-17-to-2026-08-23/run_log.csv (hashes in examples/cli-cli-2026-08-17-to-2026-08-23/run_manifest.json)
 ```
 
-Real rows from `evidence_cli/population.csv`:
+Real rows from its `population.csv`:
 
-| repository | change_type | number | title | author | merged_by | merged_at | approvers | final_check_status | ai_assisted |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `cli/cli` | `pull_request` | `12821` | Set COPILOT_GH env var when launching Copilot CLI | `devm33` | `babakks` | `2026-03-02T15:34:20Z` | `BagToad@2026-03-02T15:11:35Z; babakks@2026-03-02T15:26:28Z` | `SUCCESS` | `yes (copilot_trailer: commit=351df5b9d1f7 trailer='Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>')` |
-| `cli/cli` | `pull_request` | `12836` | Fix extension install error message showing raw struct instead of owner/repo | `Copilot` | `williammartin` | `2026-03-05T11:28:54Z` | `BagToad@2026-03-04T17:17:01Z` | `SUCCESS` | `yes (copilot_bot_author: author=Copilot; copilot_branch_prefix: branch=copilot/fix-gh-review-lab-error-message)` |
-| `cli/cli` | `pull_request` | `12797` | chore(deps): bump actions/upload-artifact from 6 to 7 | `dependabot[bot]` | `BagToad` | `2026-03-02T16:23:04Z` | `BagToad@2026-03-02T16:22:07Z` | `SUCCESS` | `unknown` |
+| repository | change_type | number | title | author | merged_by | merged_at | approvers | final_check_status | ai_assisted | exceptions |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `cli/cli` | `pull_request` | `14207` | Fix issue triage action compatibility [skip changelog] | `tidy-dev` | `tidy-dev` | `2026-08-20T15:59:43Z` | `BagToad@2026-08-20T15:53:25Z` | `SUCCESS` | `yes (copilot_trailer, high confidence: commit=5c44f6ca008f trailer='Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>')` | |
+| `cli/cli` | `pull_request` | `14164` | chore(deps): bump golang.org/x/crypto from 0.54.0 to 0.55.0 | `dependabot[bot]` | `BagToad` | `2026-08-20T16:26:27Z` | `BagToad@2026-08-20T15:47:39Z` | `SUCCESS` | `unknown` | |
+| `cli/cli` | `direct_push` | | Merge commit from fork | `BagToad` | `BagToad` | `2026-08-20T22:01:53Z` | | `FAILURE` | `unknown` | `direct_push` |
 
 ### 4. Run with Auditor-Provided Sampling (`pallets/click`)
 
@@ -208,6 +226,10 @@ Rules and AI detectors are pure YAML files with zero code execution:
 - **How approvals are judged**: as of the merge. Each reviewer's latest approve or request-changes review submitted before the merge decides; a review submitted after the merge never removes an earlier approval. Dismissed approvals never count. Approvals given before later commits were pushed still count by default; set `require_approval_on_latest_commit: true` in `policy.yaml` to count only approvals of the final commit.
 - **Built-in AI Detectors (`detectors/ai/`)**:
   - `claude_code_trailer`, `copilot_trailer`, `aider_trailer`, `copilot_bot_author`, `devin_bot_author`, `copilot_branch_prefix`, `git_ai_notes` (`refs/notes/ai`), `agent_trace_record` (`.agent-trace/`).
-  - The `ai_assisted` value is strictly `"yes (<detector_id>: <evidence>)"` or `"unknown"` — never `"no"` or `"human"`, because the absence of a signal does not prove a human wrote the code.
+  - The `ai_assisted` value is strictly `"yes (<detector_id>, <confidence> confidence: <evidence>)"` or `"unknown"` — never `"no"` or `"human"`, because the absence of a signal does not prove a human wrote the code. When several detectors match, each one is listed, separated by `; `. The confidence (`high`, `medium` or `low`) comes from the detector's YAML file, and `manifest.json` records the SHA-256 of every detector file used.
 
 Every rule and detector ships with a positive and a negative fixture (hand-written GitHub API responses) under `tests/fixtures/` and is verified offline via `pytest -v`. CI fails if a rule or detector is added without both. Each detector's `source` field links to the public documentation or real commits the pattern was verified against.
+
+### If an AI Detection Is Wrong
+
+If a change is marked AI-assisted when it wasn't, or a clear AI signal is missed, [open an issue](https://github.com/djack90/changepop/issues) or a pull request against the detector's YAML file in [`detectors/ai/`](https://github.com/djack90/changepop/tree/main/detectors/ai). Include the link to the change and the `ai_assisted` value it got. A pull request that changes a detector must update its positive and negative fixtures in [`tests/fixtures/m3/detectors/<detector_id>/`](https://github.com/djack90/changepop/tree/main/tests/fixtures/m3/detectors) so the fix is tested.

@@ -4,7 +4,7 @@ Produce a complete, reproducible change-management population from GitHub for **
 
 [![Population sheet of the sample workbook: AI-assisted rows name the detector, its confidence and the matched commit trailer, and a direct push to the default branch is flagged as an exception](https://github.com/djack90/changepop/raw/main/docs/sample-population.png)](https://github.com/djack90/changepop/raw/main/examples/cli-cli-2026-08-17-to-2026-08-23/changepop.xlsx)
 
-*The Population sheet of the [sample workbook](https://github.com/djack90/changepop/raw/main/examples/cli-cli-2026-08-17-to-2026-08-23/changepop.xlsx) for `cli/cli`, opened in Excel. Some rows and columns are hidden here to fit the page; the workbook has all of them.*
+*The Population sheet of the [sample workbook](https://github.com/djack90/changepop/raw/main/examples/cli-cli-2026-08-17-to-2026-08-23/changepop.xlsx) for `cli/cli`, rendered by Excel with column widths and text wrapping set for this image. Some rows and columns are hidden here to fit the page; the workbook has all of them.*
 
 `changepop` queries the GitHub REST API (strictly read-only `GET` requests to `https://api.github.com`), collects every pull request merged into a repository's default branch and every change that landed on it without a pull request in the audit window, flags control exceptions using declarative YAML rules, and identifies AI-assisted changes (`yes (<detector_id>, <confidence> confidence: <evidence>)` or `unknown`) with verifiable evidence.
 
@@ -61,7 +61,7 @@ Fine-grained token, read-only, scoped to the repositories (or organization) you 
 
 For public repositories a token is still needed for the rate limit, but it needs no extra permissions.
 
-**Check runs on private repositories.** GitHub does not let fine-grained personal access tokens read check runs at all: [List check runs for a Git reference](https://docs.github.com/en/rest/checks/runs#list-check-runs-for-a-git-reference) accepts only GitHub App tokens, which have a "Checks" permission. On public repositories any token can read check runs. On a private repository a fine-grained token cannot, and changepop stops with an error when it tries. There, use a token that can read check runs, such as a GitHub App installation token with Checks: Read.
+**Check runs on private repositories.** GitHub does not let fine-grained personal access tokens read check runs at all: [List check runs for a Git reference](https://docs.github.com/en/rest/checks/runs#list-check-runs-for-a-git-reference) accepts only GitHub App tokens, which have a "Checks" permission. On public repositories any token can read check runs. On a private repository a fine-grained token cannot, and changepop stops with an error when it tries. There, use a token that can read check runs: a GitHub App installation token with Checks: Read, or a classic personal access token or `gh auth login` token with the `repo` scope (GitHub requires that scope for check runs on private repositories, and it also grants write access).
 
 ```bash
 gh auth login

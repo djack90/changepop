@@ -35,6 +35,8 @@ from changepop.models import (
     RunLog,
 )
 
+from changepop.rules import rule_referenced_fields
+
 if TYPE_CHECKING:
     from changepop.detectors import DetectorDefinition
     from changepop.policy import PolicyConfig
@@ -150,6 +152,15 @@ def build_methodology_rows(
     )
 
     unreadable_checks = counts.check_runs_not_readable_count
+    rules_reading_checks = sorted(
+        r.id for r in (rules or []) if "final_check_status" in rule_referenced_fields(r)
+    )
+    check_rules_impact = (
+        f"Exception rule(s) {', '.join(rules_reading_checks)} read final_check_status, so for a change whose check "
+        "runs the token could not read, their result cannot be relied on. "
+        if rules_reading_checks
+        else "No built-in exception rule reads final_check_status, so the population and exceptions are unaffected. "
+    )
     check_status_text = (
         "final_check_status combines the check runs and commit statuses on the change's commit as of the window end: "
         "FAILURE if any failed, otherwise PENDING if any had not finished, otherwise SUCCESS if any passed, NEUTRAL if "
@@ -157,7 +168,7 @@ def build_methodology_rows(
         "When the token is not allowed to read a change's check runs (fine-grained personal access tokens cannot read "
         "them on private repositories), the run continues: commit statuses are still read, final_check_status is "
         f"FAILURE if one of them had failed by the window end, and otherwise '{CHECK_RUNS_NOT_READABLE_STATUS}'. "
-        "No built-in exception rule reads final_check_status, so the population and exceptions are unaffected. "
+        + check_rules_impact
         + (
             f"In this package, {unreadable_checks} change(s) had check runs the token could not read "
             f"({', '.join(f'{repo}: {n}' for repo, n in sorted(completeness.check_runs_not_readable.items()))})."

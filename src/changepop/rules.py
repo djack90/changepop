@@ -62,6 +62,22 @@ class RuleDefinition:
     source_path: str = ""
 
 
+def rule_referenced_fields(rule: RuleDefinition) -> set[str]:
+    """Every row field a rule reads: the fields in its 'when' clause and the {placeholders} in 'explain'."""
+
+    def walk(node: Any) -> set[str]:
+        found: set[str] = set()
+        if isinstance(node, dict):
+            for key, value in node.items():
+                found |= walk(value) if key in ("all", "any") else {key}
+        elif isinstance(node, list):
+            for item in node:
+                found |= walk(item)
+        return found
+
+    return walk(rule.when) | set(_TEMPLATE_VAR_RE.findall(rule.explain))
+
+
 def _validate_when_clause(when_obj: Any, source: str) -> None:
     if not isinstance(when_obj, dict) or not when_obj:
         raise ValueError(f"Rule {source}: 'when' must be a non-empty mapping.")

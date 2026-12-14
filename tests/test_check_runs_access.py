@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import csv
 import json
+import shutil
 import urllib.parse
 from pathlib import Path
 from typing import Any
@@ -20,7 +21,7 @@ import changepop.cli as cli
 from changepop.cli import main
 from changepop.github_client import GitHubClient, GitHubClientError, RateLimitError
 from changepop.models import CHECK_RUNS_NOT_READABLE_STATUS
-from changepop.rules import load_rules
+from changepop.rules import load_rules, rule_referenced_fields
 from test_rate_limits import LOCAL_NOW, REPO_ROOT, _routes, primary_limit
 
 # What GitHub returns when a token lacks a permission for an endpoint.
@@ -67,7 +68,7 @@ class Transport:
 
 
 def _run(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, name: str, routes: dict[str, Any],
-         refuse_check_runs: bool) -> Path:
+         refuse_check_runs: bool, extra: list[str] | None = None) -> Path:
     def make_client(token: str | None = None, rate_limit_mode: str = "wait") -> GitHubClient:
         client = GitHubClient(token=token, transport=Transport(routes, refuse_check_runs),
                               clock=lambda: "2026-07-01T00:00:00Z", rate_limit_mode=rate_limit_mode)
@@ -78,7 +79,7 @@ def _run(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, name: str, routes: dic
     monkeypatch.chdir(REPO_ROOT)
     monkeypatch.setattr(cli, "GitHubClient", make_client)
     out = tmp_path / name
-    assert main(["github", "--repo", "acme/land", "--from", "2026-05-01", "--to", "2026-05-31", "-o", str(out)]) == 0
+    assert main(["github", "--repo", "acme/land", "--from", "2026-05-01", "--to", "2026-05-31", "-o", str(out), *(extra or [])]) == 0
     assert main(["verify", str(out)]) == 0
     return out
 
@@ -155,18 +156,27 @@ def test_a_rate_limit_on_check_runs_is_still_a_rate_limit() -> None:
 
 
 def test_no_shipped_rule_reads_final_check_status() -> None:
-    def fields(when: Any) -> set[str]:
-        found: set[str] = set()
-        if isinstance(when, dict):
-            for key, value in when.items():
-                found |= fields(value) if key in ("all", "any") else {key}
-        elif isinstance(when, list):
-            for item in when:
-                found |= fields(item)
-        return found
-
     rules = load_rules(REPO_ROOT / "rules")
     assert rules
     for rule in rules:
-        assert "final_check_status" not in fields(rule.when), rule.id
-        assert "{final_check_status}" not in rule.explain, rule.id
+        assert "final_check_status" not in rule_referenced_fields(rule), rule.id
+
+
+def test_methodology_warns_when_a_loaded_rule_reads_final_check_status(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    rules_dir = tmp_path / "rules"
+    shutil.copytree(REPO_ROOT / "rules", rules_dir)
+    (rules_dir / "checks_not_green.yaml").write_text(
+        "id: checks_not_green\n"
+        "title: Checks were not green\n"
+        "controls:\n  - SOC2:CC8.1\n"
+        "when:\n  final_check_status:\n    not_equals: SUCCESS\n"
+        "explain: \"{url} ended with checks {final_check_status}.\"\n",
+        encoding="utf-8",
+    )
+    out = _run(tmp_path, monkeypatch, "custom", _routes_with_statuses(), refuse_check_runs=True,
+               extra=["--rules-dir", str(rules_dir)])
+    check_status = {r["section"]: r["content"] for r in _rows(out / "methodology.csv")}["check_status"]
+    assert "Exception rule(s) checks_not_green read final_check_status" in check_status
+    assert "population and exceptions are unaffected" not in check_status

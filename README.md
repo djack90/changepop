@@ -32,6 +32,8 @@ Requires Python 3.10 or newer and [pipx](https://pipx.pypa.io/).
 pipx install changepop
 ```
 
+If `changepop` is then not found, run `pipx ensurepath`, then close the terminal and open a new one.
+
 To install from a checkout of this repository instead, run this in the repository folder:
 
 ```bash

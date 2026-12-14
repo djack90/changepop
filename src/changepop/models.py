@@ -230,6 +230,14 @@ class CompletenessCounts:
     ai_assisted_count: int = 0
     population_count: int = 0
     exception_count: int = 0
+    # Changes whose check runs the token was not allowed to read (see the check_runs_access limit).
+    check_runs_not_readable_count: int = 0
+
+
+# final_check_status for a change whose check runs the token cannot read (fine-grained personal
+# access tokens cannot read check runs on private repositories), unless a readable commit status
+# had already failed, which no unread check run could overturn.
+CHECK_RUNS_NOT_READABLE_STATUS = "unknown (check runs not readable with this token)"
 
 
 @dataclass
@@ -336,6 +344,17 @@ COMPLETENESS_LIMITS: tuple[tuple[str, str], ...] = (
         "check run still in progress at the window end counts as pending. Later re-runs are listed in run_log.",
     ),
     (
+        "check_runs_access",
+        "GitHub lets only GitHub App tokens, and classic or OAuth tokens with the repo scope, read check runs on "
+        "private repositories; fine-grained personal access tokens cannot. When the token cannot read a change's "
+        "check runs, the run continues and final_check_status is 'FAILURE' if a commit status readable with the token "
+        "had already failed by the window end (no unread check run could change that), and otherwise "
+        f"'{CHECK_RUNS_NOT_READABLE_STATUS}'. counts.check_runs_not_readable_count and check_runs_not_readable "
+        "(per repository) give the number of such changes. The population and exceptions are still complete: no "
+        "built-in exception rule reads final_check_status, but a custom rule that does cannot be evaluated reliably "
+        "for these changes. A token with the same access reproduces the same values.",
+    ),
+    (
         "current_state_fields",
         "Pull request titles, descriptions (searched for the ticket column), labels (the emergency column), commit "
         "messages of direct pushes, and git notes under refs/notes/ai are read as they are when the tool runs, so edits "
@@ -386,6 +405,8 @@ class CompletenessReport:
     counts: CompletenessCounts = field(default_factory=CompletenessCounts)
     landing_time_source: dict[str, str] = field(default_factory=dict)
     repositories_with_changes: list[str] = field(default_factory=list)
+    # Repository -> number of its changes whose check runs the token could not read (only repositories with any).
+    check_runs_not_readable: dict[str, int] = field(default_factory=dict)
     limits: list[dict[str, str]] = field(default_factory=_limits_default)
 
     def to_dict(self) -> dict[str, Any]:
@@ -403,6 +424,7 @@ class CompletenessReport:
             "counts": asdict(self.counts),
             "landing_time_source": dict(sorted(self.landing_time_source.items())),
             "repositories_with_changes": sorted(self.repositories_with_changes),
+            "check_runs_not_readable": dict(sorted(self.check_runs_not_readable.items())),
             "limits": list(self.limits),
             "run_dependent_data": "See run_log.json / run_log.csv for the API call log and post-window activity.",
         }
@@ -433,6 +455,8 @@ class CompletenessReport:
             _row("landing_time_source", repo_name, source)
         for repo_name in sorted(self.repositories_with_changes):
             _row("repository_with_changes", repo_name, "")
+        for repo_name, count in sorted(self.check_runs_not_readable.items()):
+            _row("check_runs_not_readable", repo_name, count)
         for lim in self.limits:
             _row("limit", lim["key"], lim["description"])
         _row(

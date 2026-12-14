@@ -15,6 +15,7 @@ from changepop.detectors import (
 )
 from changepop.github_client import GitHubClient
 from changepop.models import (
+    CHECK_RUNS_NOT_READABLE_STATUS,
     LANDING_SOURCE_ACTIVITY,
     LANDING_SOURCE_FALLBACK,
     ApprovalRecord,
@@ -491,8 +492,16 @@ def _check_status_and_late(
     change_label: str,
     run_counts: RunCounts,
     post_window: list[PostWindowActivity],
-) -> str:
-    check_runs = client.list_commit_check_runs(owner, repo, sha, per_page=per_page)
+) -> tuple[str, bool]:
+    """Return (final_check_status, check_runs_readable) for a commit as of the window end.
+
+    When the token may not read check runs, commit statuses are still read: a status that had
+    failed by the window end gives 'FAILURE' (no unread check run could change that); anything
+    else gives CHECK_RUNS_NOT_READABLE_STATUS.
+    """
+    fetched_runs = client.list_commit_check_runs(owner, repo, sha, per_page=per_page)
+    runs_readable = fetched_runs is not None
+    check_runs = fetched_runs or []
     statuses = client.list_commit_statuses(owner, repo, sha, per_page=per_page)
     late_runs, late_statuses = post_window_checks(check_runs, statuses, end_dt)
     run_counts.post_window_check_runs += len(late_runs)
@@ -523,7 +532,10 @@ def _check_status_and_late(
                 f"not used for final_check_status: {', '.join(contexts)}",
             )
         )
-    return compute_final_check_status(check_runs, statuses, as_of=end_dt)
+    if not runs_readable:
+        from_statuses = compute_final_check_status([], statuses, as_of=end_dt)
+        return ("FAILURE" if from_statuses == "FAILURE" else CHECK_RUNS_NOT_READABLE_STATUS), False
+    return compute_final_check_status(check_runs, statuses, as_of=end_dt), True
 
 
 def _sort_key(row: PopulationRow) -> tuple[Any, ...]:
@@ -696,10 +708,12 @@ def collect_population_and_exceptions(
             )
 
         if head_sha:
-            final_check_status = _check_status_and_late(
+            final_check_status, runs_readable = _check_status_and_late(
                 client, owner, repo, head_sha, end_dt, per_page,
                 full_repo_name, change_label, run_counts, post_window,
             )
+            if not runs_readable:
+                counts.check_runs_not_readable_count += 1
         else:
             final_check_status = "NONE"
 
@@ -832,10 +846,12 @@ def collect_population_and_exceptions(
             else:
                 ai_evidence_str, ai_col_str = "", "unknown"
 
-            final_check_status = _check_status_and_late(
+            final_check_status, runs_readable = _check_status_and_late(
                 client, owner, repo, after, end_dt, per_page,
                 full_repo_name, change_label, run_counts, post_window,
             )
+            if not runs_readable:
+                counts.check_runs_not_readable_count += 1
 
             population_rows.append(
                 PopulationRow(
@@ -880,6 +896,9 @@ def collect_population_and_exceptions(
         counts=counts,
         landing_time_source={full_repo_name: landing_source} if landing_source else {},
         repositories_with_changes=[full_repo_name] if evaluated_rows else [],
+        check_runs_not_readable=(
+            {full_repo_name: counts.check_runs_not_readable_count} if counts.check_runs_not_readable_count else {}
+        ),
     )
     run_log = RunLog(
         repository=full_repo_name,
@@ -952,6 +971,7 @@ def collect_org_population_and_exceptions(
     all_rows: list[PopulationRow] = []
     inspected: list[str] = []
     landing_sources: dict[str, str] = {}
+    checks_unreadable: dict[str, int] = {}
     post_window: list[PostWindowActivity] = []
 
     for repo_item in org_repos:
@@ -980,6 +1000,7 @@ def collect_org_population_and_exceptions(
         )
         all_rows.extend(repo_rows)
         landing_sources.update(repo_comp.landing_time_source)
+        checks_unreadable.update(repo_comp.check_runs_not_readable)
         post_window.extend(repo_log.post_window_activity)
         for name in vars(total):
             setattr(total, name, getattr(total, name) + getattr(repo_comp.counts, name))
@@ -1008,6 +1029,7 @@ def collect_org_population_and_exceptions(
         counts=total,
         landing_time_source={k: v for k, v in landing_sources.items() if any(r.repository == k for r in evaluated_rows)},
         repositories_with_changes=sorted({r.repository for r in evaluated_rows}),
+        check_runs_not_readable=dict(sorted(checks_unreadable.items())),
     )
     run_log = RunLog(
         repository=f"org:{org}",

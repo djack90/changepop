@@ -31,6 +31,7 @@ count,force_pushes_in_window,0
 count,ai_assisted_count,8
 count,population_count,16
 count,exception_count,1
+count,check_runs_not_readable_count,0
 landing_time_source,cli/cli,repository_activity_log
 repository_with_changes,cli/cli,
 limit,closed_window_scope,A pull request is in scope when it was merged into the default branch within the inclusive UTC window. A direct push is in scope when it landed on the default branch within the window (see direct_push_landings).
@@ -40,6 +41,7 @@ limit,audit_log_events,Events visible only in the GitHub organization or enterpr
 limit,approvals_as_of_merge,Approvals are judged as of the merge: a reviewer counts as an approver when their latest approve or request-changes review submitted before the merge is an approval. Approvals submitted after the merge but within the window are reported by the approved_after_merge rule. Reviews submitted after the window end are left out of the population and exceptions and listed in run_log as post-window activity.
 limit,dismissed_approvals,"Dismissed approvals never count. The reviews API does not say when a review was dismissed, so an approval dismissed after the window end also does not count."
 limit,checks_as_of_window_end,"The final check status uses check runs started, and commit statuses created, on or before the window end; a check run still in progress at the window end counts as pending. Later re-runs are listed in run_log."
+limit,check_runs_access,"GitHub lets only GitHub App tokens, and classic or OAuth tokens with the repo scope, read check runs on private repositories; fine-grained personal access tokens cannot. When the token cannot read a change's check runs, the run continues and final_check_status is 'FAILURE' if a commit status readable with the token had already failed by the window end (no unread check run could change that), and otherwise 'unknown (check runs not readable with this token)'. counts.check_runs_not_readable_count and check_runs_not_readable (per repository) give the number of such changes. The population and exceptions are still complete: no built-in exception rule reads final_check_status, but a custom rule that does cannot be evaluated reliably for these changes. A token with the same access reproduces the same values."
 limit,current_state_fields,"Pull request titles, descriptions (searched for the ticket column), labels (the emergency column), commit messages of direct pushes, and git notes under refs/notes/ai are read as they are when the tool runs, so edits made after the window can change those values."
 limit,team_membership,"When policy.yaml lists approver teams, team membership is read when the tool runs, not as it was during the window."
 limit,api_listing_caps,"GitHub returns at most 250 commits and 3000 changed files per pull request, and at most 250 commits and 300 files per comparison. AI detectors only see what those listings return. GitHub lists check runs from at most the 1000 most recent check suites on a commit, so for a commit that stays the default-branch tip and keeps collecting scheduled runs, in-window runs can eventually drop out of the listing and change final_check_status."

@@ -516,19 +516,26 @@ class GitHubClient:
 
     def list_commit_check_runs(
         self, owner: str, repo: str, ref: str, per_page: int = 100
-    ) -> list[dict[str, Any]]:
+    ) -> list[dict[str, Any]] | None:
         """Fetch every check run (including superseded re-runs) for a commit SHA.
 
         filter=all returns the full history so results can be judged as of the window end.
+        Returns None when the token is not allowed to read check runs (a 403 that is not a rate
+        limit, on any page): fine-grained personal access tokens cannot read check runs on private
+        repositories. A partial list is never returned. Rate limits still wait or stop as usual.
         """
         all_runs: list[dict[str, Any]] = []
         page = 1
         while True:
-            resp: dict[str, Any] = self.request_json(
+            data, _headers = self.request(
                 f"/repos/{owner}/{repo}/commits/{ref}/check-runs",
                 params={"filter": "all", "per_page": per_page, "page": page},
                 purpose=f"Fetch all check-runs for commit {ref[:12]} (page {page})",
-            ) or {}
+                allow_403=True,
+            )
+            if data is None and self.api_calls and self.api_calls[-1].status_code == 403:
+                return None
+            resp: dict[str, Any] = data or {}
             runs = resp.get("check_runs", [])
             all_runs.extend(runs)
             if len(runs) < per_page or len(all_runs) >= resp.get("total_count", 0):

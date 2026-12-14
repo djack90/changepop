@@ -18,6 +18,7 @@ import yaml
 
 from changepop import APP_NAME, __version__
 from changepop.models import (
+    CHECK_RUNS_NOT_READABLE_STATUS,
     COMPLETENESS_CSV_COLUMNS,
     EXCEPTIONS_CSV_COLUMNS,
     LANDING_SOURCE_ACTIVITY,
@@ -148,6 +149,29 @@ def build_methodology_rows(
         "approved_after_merge rule."
     )
 
+    unreadable_checks = counts.check_runs_not_readable_count
+    check_status_text = (
+        "final_check_status combines the check runs and commit statuses on the change's commit as of the window end: "
+        "FAILURE if any failed, otherwise PENDING if any had not finished, otherwise SUCCESS if any passed, NEUTRAL if "
+        "all were neutral or skipped, and NONE if the commit had none. Re-runs supersede earlier results. "
+        "When the token is not allowed to read a change's check runs (fine-grained personal access tokens cannot read "
+        "them on private repositories), the run continues: commit statuses are still read, final_check_status is "
+        f"FAILURE if one of them had failed by the window end, and otherwise '{CHECK_RUNS_NOT_READABLE_STATUS}'. "
+        "No built-in exception rule reads final_check_status, so the population and exceptions are unaffected. "
+        + (
+            f"In this package, {unreadable_checks} change(s) had check runs the token could not read "
+            f"({', '.join(f'{repo}: {n}' for repo, n in sorted(completeness.check_runs_not_readable.items()))})."
+            if unreadable_checks
+            else "In this package, the token could read the check runs of every change."
+        )
+    )
+    unreadable_checks_sentence = (
+        f"For {unreadable_checks} change(s) the token could not read check runs, so their final_check_status is "
+        f"'{CHECK_RUNS_NOT_READABLE_STATUS}' unless a commit status had failed (see check_status). "
+        if unreadable_checks
+        else ""
+    )
+
     pbc_narrative = (
         f"This change-management population for repository '{completeness.repository}' "
         f"(default branch '{completeness.default_branch}') covers changes that landed on the default branch from "
@@ -161,6 +185,7 @@ def build_methodology_rows(
         f"{counts.landings_in_window} landing(s) in the window, {counts.landings_reconciled_to_prs} of them pull "
         f"request merges, {counts.force_pushes_in_window} of them force pushes. "
         f"{approvals_text} "
+        f"{unreadable_checks_sentence}"
         f"Each change was evaluated deterministically against declarative YAML exception rules "
         f"({', '.join(rule_ids) or 'none'}) and AI-assistance detectors ({', '.join(detector_ids) or 'none'}), "
         f"identifying {counts.ai_assisted_count} AI-assisted change(s) and {counts.exception_count} exception flag(s). "
@@ -221,6 +246,11 @@ def build_methodology_rows(
             section="approvals",
             title="How Approvals Are Judged",
             content=approvals_text,
+        ),
+        MethodologyRow(
+            section="check_status",
+            title="How the Final Check Status Is Judged",
+            content=check_status_text,
         ),
         MethodologyRow(
             section="policy_rules_and_ai_detection",

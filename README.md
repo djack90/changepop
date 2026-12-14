@@ -61,7 +61,12 @@ Fine-grained token, read-only, scoped to the repositories (or organization) you 
 
 For public repositories a token is still needed for the rate limit, but it needs no extra permissions.
 
-**Check runs on private repositories.** GitHub does not let fine-grained personal access tokens read check runs at all: [List check runs for a Git reference](https://docs.github.com/en/rest/checks/runs#list-check-runs-for-a-git-reference) accepts only GitHub App tokens, which have a "Checks" permission. On public repositories any token can read check runs. On a private repository a fine-grained token cannot, and changepop stops with an error when it tries. There, use a token that can read check runs: a GitHub App installation token with Checks: Read, or a classic personal access token or `gh auth login` token with the `repo` scope (GitHub requires that scope for check runs on private repositories, and it also grants write access).
+**Check runs on private repositories.** GitHub does not let fine-grained personal access tokens read check runs at all: [List check runs for a Git reference](https://docs.github.com/en/rest/checks/runs#list-check-runs-for-a-git-reference) accepts only GitHub App tokens, which have a "Checks" permission. On public repositories any token can read check runs. On a private repository a fine-grained token cannot, and changepop carries on without them:
+- Commit statuses are still read. If one had failed by the window end, `final_check_status` is `FAILURE`, since no unread check run could change that.
+- Otherwise `final_check_status` is `unknown (check runs not readable with this token)`.
+- Completeness (`check_runs_not_readable`, per repository) and Methodology (`check_status`) state how many changes this affected.
+
+The population and exceptions are still complete: no built-in exception rule reads `final_check_status`. If you need real check results on a private repository, use a token that can read check runs: a GitHub App installation token with Checks: Read, or a classic personal access token or `gh auth login` token with the `repo` scope. GitHub requires that scope for check runs on private repositories, and it also grants write access.
 
 ```bash
 gh auth login
@@ -149,7 +154,7 @@ Verified 2 run-log file(s) in evidence_click/run_manifest.json: all SHA-256 inte
 | `changepop.xlsx` | Workbook containing sheets `Population`, `Exceptions`, `Completeness`, `Sample` (when `--sample-size` and `--seed` are passed), and `Methodology`. |
 | `population.csv` | Complete change-management population (`repository`, `change_type`, `number`, `commit_sha`, `title`, `url`, `author`, `merged_by`, `merged_at`, `approvers`, `final_check_status`, `ticket`, `emergency`, `ai_assisted`, `exceptions`). |
 | `exceptions.csv` | Every flagged exception row with its control mappings (`SOC2:CC8.1`, `ISO27001:A.8.32`) and plain-English `explain` text. |
-| `completeness.csv` & `completeness.json` | Facts about the audit window only: scope, filters applied, window counts (pull requests merged, default-branch landings, direct pushes, force pushes), where landing times came from, and the stated completeness limits. |
+| `completeness.csv` & `completeness.json` | Facts about the audit window only: scope, filters applied, window counts (pull requests merged, default-branch landings, direct pushes, force pushes), where landing times came from, how many changes had check runs the token could not read, and the stated completeness limits. |
 | `sample.csv` | Simple random sample of population rows (written only when `--sample-size` and `--seed` are provided). |
 | `methodology.csv` | Copy-paste-ready PBC response narrative and methodology sections: what was queried, how approvals are judged, and with which tool version. |
 | `manifest.json` | SHA-256 hashes of every file above, the tool and Python versions, the exact parameters, and the SHA-256 of every rule, detector and policy file used. |
@@ -160,7 +165,7 @@ In the CSV files, any cell that begins with `=`, `+`, `-`, `@`, a tab or a carri
 
 ### Reproducibility
 
-Re-running the same command over a closed window, minutes or months later, reproduces `population.csv`, `exceptions.csv`, `completeness.*`, `methodology.csv`, `sample.csv`, `changepop.xlsx` and `manifest.json` byte for byte, as long as the tool version, Python version and rule, detector and policy files are the same, and nothing about the window itself was edited on GitHub afterwards (Completeness lists the fields read as they are today under `current_state_fields`). Activity after the window end never changes those files; it goes to the run log.
+Re-running the same command over a closed window, minutes or months later, reproduces `population.csv`, `exceptions.csv`, `completeness.*`, `methodology.csv`, `sample.csv`, `changepop.xlsx` and `manifest.json` byte for byte, as long as the tool version, Python version and rule, detector and policy files are the same, the token has the same access (for example, whether it can read check runs), and nothing about the window itself was edited on GitHub afterwards (Completeness lists the fields read as they are today under `current_state_fields`). Activity after the window end never changes those files; it goes to the run log.
 
 ---
 
